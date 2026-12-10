@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="splash" hidden></div>
   <header>
     <h1>Seedlist</h1>
     <p class="sub">Pick a song. Get a playlist of songs from your likes that feel the same.</p>
@@ -67,6 +68,15 @@
     </section>
   </main>
 
+  <script type="module">
+    import { startSplash } from './splash.js';
+    // Show the welcome screen once per browser session
+    if (!sessionStorage.getItem('seenSplash')) {
+      const el = document.getElementById('splash');
+      el.hidden = false;
+      startSplash(el, () => { sessionStorage.setItem('seenSplash', '1'); el.classList.add('gone'); setTimeout(() => el.remove(), 400); });
+    }
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
