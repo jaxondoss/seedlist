@@ -73,6 +73,7 @@ a { color: var(--accent2); }
 .q.relaxed { align-items: flex-end; justify-content: flex-end; text-align: right; }
 
 /* ---------- welcome screen ---------- */
+#splash[hidden] { display: none; }
 #splash { position: fixed; inset: 0; z-index: 10; background: #07070b; display: grid; place-items: center; transition: opacity .4s; }
 #splash.gone { opacity: 0; pointer-events: none; }
 #splash .stage { position: relative; width: min(100vw, calc(100vh * 1890 / 1076)); aspect-ratio: 1890 / 1076;
