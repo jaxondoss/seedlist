@@ -168,11 +168,15 @@ export function analyzeSamples(samples, sampleRate, durationSec) {
   const { bpm, beatStrength } = estimateTempo(flux, frameRate);
   const key = estimateKey(chroma);
 
-  // Onsets: local peaks in flux well above the median
+  // Onsets (drum hits, note starts): clear peaks in flux, at least 70 ms apart
   const sortedFlux = [...flux].sort((a, b) => a - b);
-  const thresh = pct(sortedFlux, 0.5) * 1.5 + 1e-9;
-  let onsets = 0;
-  for (let i = 1; i < flux.length - 1; i++) if (flux[i] > thresh && flux[i] >= flux[i - 1] && flux[i] > flux[i + 1]) onsets++;
+  const med = pct(sortedFlux, 0.5), top = pct(sortedFlux, 0.99);
+  const thresh = med + 0.25 * (top - med) + 1e-9;
+  const minGap = Math.round(0.07 * frameRate);
+  let onsets = 0, last = -Infinity;
+  for (let i = 1; i < flux.length - 1; i++) {
+    if (flux[i] > thresh && flux[i] >= flux[i - 1] && flux[i] > flux[i + 1] && i - last >= minGap) { onsets++; last = i; }
+  }
 
   const loud = [...rmsDb].sort((a, b) => a - b);
   const total = low + mid + high || 1;

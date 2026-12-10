@@ -63,7 +63,11 @@ const drop = $('drop');
 ['dragenter', 'dragover'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, () => drop.classList.remove('over')));
 drop.addEventListener('drop', (ev) => { ev.preventDefault(); if (ev.dataTransfer.files[0]) handleFile(ev.dataTransfer.files[0]); });
-$('file').addEventListener('change', () => $('file').files[0] && handleFile($('file').files[0]));
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0];
+  $('file').value = ''; // so picking the same file again still triggers a new analysis
+  if (f) handleFile(f);
+});
 
 async function handleFile(file) {
   const msg = $('seedMsg');
@@ -105,7 +109,7 @@ function showSeed(data) {
   $('specSource').textContent = `· ${SOURCE[data.source] || ''}${s.confidence < 0.5 ? ' · low confidence' : ''}`;
   $('spec').innerHTML = `
     <p class="summary">${esc(s.summary)}</p>
-    <div class="meta">${esc([s.title, s.artist].filter(Boolean).join(' — '))}${s.tempo_bpm ? ` · ${s.tempo_bpm} BPM` : ''}${s.era ? ` · ${esc(s.era)}` : ''}${s.vocal_style ? ` · ${esc(s.vocal_style)} vocals` : ''}</div>
+    <div class="meta">${esc([s.title, s.artist].filter(Boolean).join(' — '))}${s.tempo_bpm ? ` · ${s.tempo_bpm} BPM` : ''}${s.era ? ` · ${esc(s.era)}` : ''}${s.vocal_style ? ` · vocals: ${esc(s.vocal_style)}` : ''}</div>
     <div class="chips">${chips(s.genres, 'g')}${chips(s.moods, 'm')}${chips(s.vibe_tags, '')}</div>
     <div class="sliders">${SLIDERS.map(([k, label]) => `
       <label class="slider">${label}<input type="range" min="0" max="1" step="0.01" value="${s[k]}" data-k="${k}"><output>${Math.round(s[k] * 100)}</output></label>`).join('')}

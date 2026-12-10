@@ -30,12 +30,8 @@ export function specFromFeatures(f, filename) {
   if (energy > 0.7) tags.push('workout');
   if (acousticness > 0.6) tags.push('acoustic');
   if (valence < 0.4 && energy < 0.5) tags.push('late night');
-  const genres = [];
-  if (acousticness > 0.65) genres.push('acoustic');
-  else if (danceability > 0.65 && f.bassShare > 0.4) genres.push('electronic');
-  else if (energy > 0.7) genres.push('rock');
-  else genres.push('pop');
-
+  // Genre can't be heard reliably from these measurements, so leave it out rather than guess.
+  const genres = acousticness > 0.7 ? ['acoustic'] : [];
   const { title, artist } = guessTitleArtist(filename);
   return normalizeSpec({
     title, artist, genres, moods, vibe_tags: tags,

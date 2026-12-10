@@ -44,6 +44,11 @@ test('louder track measures louder', () => {
   assert.ok(analyzeSamples(loud, SR).loudnessDb > analyzeSamples(quiet, SR).loudnessDb + 10);
 });
 
+test('counts drum hits per second correctly (120 BPM = 2 hits/s)', () => {
+  const f = analyzeSamples(makeSong({ bpm: 120, notesHz: [261.63, 329.63, 392.0] }), SR);
+  assert.ok(f.onsetsPerSec > 1.6 && f.onsetsPerSec < 2.6, `got ${f.onsetsPerSec}`);
+});
+
 test('rejects audio that is too short', () => {
   assert.throws(() => analyzeSamples(new Float32Array(1000), SR), /too short/);
 });

@@ -74,3 +74,9 @@ test('YouTube helpers: music filter, link parsing, " - Topic" channels', () => {
   assert.equal(s.channel, 'M83');
   assert.deepEqual(s.topics, ['Electronic music']);
 });
+
+test('a seed with no genres is matched on sound and mood only', () => {
+  const seed = { ...byTitle('Holocene'), genres: [] };
+  const t = top(seed, 5);
+  assert.ok(!t.includes('Blinding Lights') && !t.includes('Lose Yourself'), t.join(', '));
+});

@@ -34,7 +34,10 @@ export function similarity(seed, spec) {
     genre: tagSimilarity(seed.genres, spec.genres),
     mood: tagSimilarity([...seed.moods, ...seed.vibe_tags], [...spec.moods, ...spec.vibe_tags]),
   };
-  const score = 0.45 * parts.sound + 0.1 * parts.tempo + 0.25 * parts.genre + 0.2 * parts.mood;
+  // Skip any part the seed has no info for (e.g. no genre from an audio-only estimate).
+  const w = { sound: 0.45, tempo: seed.tempo_bpm ? 0.1 : 0, genre: seed.genres.length ? 0.25 : 0, mood: seed.moods.length + seed.vibe_tags.length ? 0.2 : 0 };
+  const total = w.sound + w.tempo + w.genre + w.mood;
+  const score = (w.sound * parts.sound + w.tempo * parts.tempo + w.genre * parts.genre + w.mood * parts.mood) / total;
   return { score, parts };
 }
 

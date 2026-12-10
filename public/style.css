@@ -43,9 +43,9 @@ button:disabled { opacity: .5; cursor: wait; }
 .chip { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: #23233a; }
 .chip.g { background: color-mix(in srgb, var(--accent2) 30%, transparent); }
 .chip.m { background: color-mix(in srgb, var(--accent) 25%, transparent); }
-.sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 22px; margin-top: 14px; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 22px; margin-top: 14px; }
 .slider { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-.slider input { padding: 0; accent-color: var(--accent); }
+.slider input { padding: 0; min-width: 0; width: 100%; accent-color: var(--accent); }
 .slider output { text-align: right; color: var(--text); }
 .measured { margin-top: 12px; font-size: 12px; color: var(--muted); }
 .list { list-style: none; padding: 0; margin: 0; }
