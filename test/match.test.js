@@ -80,3 +80,23 @@ test('a seed with no genres is matched on sound and mood only', () => {
   const t = top(seed, 5);
   assert.ok(!t.includes('Blinding Lights') && !t.includes('Lose Yourself'), t.join(', '));
 });
+
+test('emotion labels follow the 4-corner mood map', async () => {
+  const { emotionOf } = await import('../src/spec-schema.js');
+  assert.equal(emotionOf(byTitle('Get Lucky')), 'happy');
+  assert.equal(emotionOf(byTitle('Smells Like Teen Spirit')), 'angry');
+  assert.equal(emotionOf(byTitle('Holocene')), 'sad');
+  assert.equal(emotionOf(byTitle('Banana Pancakes')), 'relaxed');
+});
+
+test('emotion: same corner scores 1, neighbour 0.4, opposite 0', async () => {
+  const { emotionSimilarity } = await import('../src/match.js');
+  assert.equal(emotionSimilarity({ energy: 0.8, valence: 0.8 }, { energy: 0.7, valence: 0.9 }), 1);
+  assert.equal(emotionSimilarity({ energy: 0.8, valence: 0.8 }, { energy: 0.2, valence: 0.8 }), 0.4);
+  assert.equal(emotionSimilarity({ energy: 0.8, valence: 0.8 }, { energy: 0.2, valence: 0.2 }), 0);
+});
+
+test('emotion: borderline songs are not punished for a tiny difference', async () => {
+  const { emotionSimilarity } = await import('../src/match.js');
+  assert.equal(emotionSimilarity({ energy: 0.55, valence: 0.35 }, { energy: 0.45, valence: 0.6 }), 1);
+});

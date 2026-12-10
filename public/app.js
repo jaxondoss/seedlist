@@ -99,6 +99,19 @@ const SLIDERS = [
   ['energy', 'Energy'], ['valence', 'Happiness'], ['danceability', 'Danceability'],
   ['acousticness', 'Acoustic'], ['instrumentalness', 'Instrumental'],
 ];
+const EMO = { happy: 'Happy', angry: 'Angry / tense', sad: 'Sad', relaxed: 'Relaxed' };
+const emotionOf = ({ energy, valence }) => (energy >= 0.5 ? (valence >= 0.5 ? 'happy' : 'angry') : valence >= 0.5 ? 'relaxed' : 'sad');
+
+// Thayer mood map: left→right = sad→happy, bottom→top = calm→intense
+function moodMap(s) {
+  const e = emotionOf(s);
+  return `<div class="moodmap" aria-label="Mood: ${EMO[e]}">
+    <span class="q angry ${e === 'angry' ? 'on' : ''}">Angry / tense</span><span class="q happy ${e === 'happy' ? 'on' : ''}">Happy</span>
+    <span class="q sad ${e === 'sad' ? 'on' : ''}">Sad</span><span class="q relaxed ${e === 'relaxed' ? 'on' : ''}">Relaxed</span>
+    <i class="dot" style="left:${s.valence * 100}%;bottom:${s.energy * 100}%"></i>
+  </div>`;
+}
+
 const SOURCE = { ai: 'written by AI', 'audio-only': 'estimated from the audio only', library: 'from your library' };
 
 function showSeed(data) {
@@ -111,6 +124,8 @@ function showSeed(data) {
     <p class="summary">${esc(s.summary)}</p>
     <div class="meta">${esc([s.title, s.artist].filter(Boolean).join(' — '))}${s.tempo_bpm ? ` · ${s.tempo_bpm} BPM` : ''}${s.era ? ` · ${esc(s.era)}` : ''}${s.vocal_style ? ` · vocals: ${esc(s.vocal_style)}` : ''}</div>
     <div class="chips">${chips(s.genres, 'g')}${chips(s.moods, 'm')}${chips(s.vibe_tags, '')}</div>
+    <div class="moodrow"><div id="moodmap">${moodMap(s)}</div>
+      <p class="moodtext">Feels <b id="emoLabel">${EMO[emotionOf(s)]}</b>.<br>The dot shows energy (up = intense) and happiness (right = happy). Songs in the same corner get a bonus.</p></div>
     <div class="sliders">${SLIDERS.map(([k, label]) => `
       <label class="slider">${label}<input type="range" min="0" max="1" step="0.01" value="${s[k]}" data-k="${k}"><output>${Math.round(s[k] * 100)}</output></label>`).join('')}
     </div>
@@ -120,6 +135,8 @@ function showSeed(data) {
     r.addEventListener('input', () => {
       seed.spec[r.dataset.k] = Number(r.value);
       r.nextElementSibling.textContent = Math.round(r.value * 100);
+      $('moodmap').innerHTML = moodMap(seed.spec);
+      $('emoLabel').textContent = EMO[emotionOf(seed.spec)];
     }),
   );
   $('useAI').disabled = !status.ai;
@@ -157,7 +174,7 @@ function renderList() {
     <li class="${p.on ? '' : 'off'}">
       <input type="checkbox" data-i="${i}" ${p.on ? 'checked' : ''} aria-label="Include ${esc(p.title)}">
       ${p.thumbnail ? `<img class="thumb" src="${esc(p.thumbnail)}" alt="">` : '<div class="thumb"></div>'}
-      <div><div class="t">${esc(p.title)}</div><div class="a">${esc(p.channel)}</div><div class="why">${esc(p.reason)}</div></div>
+      <div><div class="t">${esc(p.title)}</div><div class="a">${esc(p.channel)} · <span class="emo ${emotionOf(p.spec)}">${EMO[emotionOf(p.spec)]}</span></div><div class="why">${esc(p.reason)}</div></div>
       <div class="score" title="Vibe match">${p.score}%</div>
     </li>`).join('');
   $('list').querySelectorAll('input[type=checkbox]').forEach((c) =>

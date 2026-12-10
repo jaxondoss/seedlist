@@ -56,3 +56,18 @@ button:disabled { opacity: .5; cursor: wait; }
 .a, .why { font-size: 13px; color: var(--muted); }
 .score { font-weight: 700; color: var(--ok); font-variant-numeric: tabular-nums; }
 a { color: var(--accent2); }
+.moodrow { display: flex; gap: 18px; align-items: center; margin-top: 14px; }
+.moodtext { color: var(--muted); font-size: 13px; margin: 0; }
+.moodtext b { color: var(--text); }
+.moodmap { position: relative; width: 150px; height: 150px; flex: none; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.moodmap .q { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: var(--muted); padding: 4px; opacity: .55; }
+.moodmap .q.on { opacity: 1; color: #fff; font-weight: 600; }
+.q.angry { background: #3a1c24; } .q.happy { background: #3a3219; } .q.sad { background: #1b2540; } .q.relaxed { background: #17352b; }
+.moodmap .dot { position: absolute; width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--accent); transition: left .15s, bottom .15s; }
+.emo { font-size: 12px; padding: 1px 7px; border-radius: 99px; }
+.emo.angry { background: #3a1c24; } .emo.happy { background: #3a3219; } .emo.sad { background: #1b2540; } .emo.relaxed { background: #17352b; }
+.moodmap .q { padding: 7px; }
+.q.angry { align-items: flex-start; justify-content: flex-start; text-align: left; }
+.q.happy { align-items: flex-start; justify-content: flex-end; text-align: right; }
+.q.sad { align-items: flex-end; justify-content: flex-start; text-align: left; }
+.q.relaxed { align-items: flex-end; justify-content: flex-end; text-align: right; }

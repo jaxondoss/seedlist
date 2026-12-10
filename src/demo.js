@@ -42,6 +42,6 @@ export const DEMO_LIBRARY = ROWS.map(([title, artist, genres, moods, vibe_tags, 
   thumbnail: '',
   spec: normalizeSpec({
     title, artist, genres, moods, vibe_tags, energy, valence, danceability, acousticness, instrumentalness, tempo_bpm, era,
-    vocal_style: instrumentalness > 0.8 ? 'none' : 'vocals', summary: `${moods.join(', ')} ${genres[0]}`, confidence: 0.9,
+    vocal_style: instrumentalness > 0.8 ? 'none' : 'sung', summary: `${moods.join(', ')} ${genres[0]}`, confidence: 0.9,
   }),
 }));

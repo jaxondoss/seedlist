@@ -33,12 +33,26 @@ export function similarity(seed, spec) {
     tempo: tempoSimilarity(seed.tempo_bpm, spec.tempo_bpm),
     genre: tagSimilarity(seed.genres, spec.genres),
     mood: tagSimilarity([...seed.moods, ...seed.vibe_tags], [...spec.moods, ...spec.vibe_tags]),
+    emotion: emotionSimilarity(seed, spec),
   };
   // Skip any part the seed has no info for (e.g. no genre from an audio-only estimate).
-  const w = { sound: 0.45, tempo: seed.tempo_bpm ? 0.1 : 0, genre: seed.genres.length ? 0.25 : 0, mood: seed.moods.length + seed.vibe_tags.length ? 0.2 : 0 };
-  const total = w.sound + w.tempo + w.genre + w.mood;
-  const score = (w.sound * parts.sound + w.tempo * parts.tempo + w.genre * parts.genre + w.mood * parts.mood) / total;
+  const w = { sound: 0.4, tempo: seed.tempo_bpm ? 0.1 : 0, genre: seed.genres.length ? 0.25 : 0, mood: seed.moods.length + seed.vibe_tags.length ? 0.15 : 0, emotion: 0.1 };
+  let total = 0, score = 0;
+  for (const k in w) { total += w[k]; score += w[k] * parts[k]; }
+  score /= total;
   return { score, parts };
+}
+
+/**
+ * Same emotion corner = 1, shares one side (e.g. both calm) = 0.4, opposite corner = 0.
+ * A song within 0.1 of a dividing line counts as being on both sides of it,
+ * so borderline songs aren't punished for a tiny difference.
+ */
+export function emotionSimilarity(a, b) {
+  const near = (x) => Math.abs(x - 0.5) < 0.1;
+  const sameSide = (x, y) => near(x) || near(y) || (x >= 0.5) === (y >= 0.5);
+  const e = sameSide(a.energy, b.energy), v = sameSide(a.valence, b.valence);
+  return e && v ? 1 : e || v ? 0.4 : 0;
 }
 
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)|\[.*?\]|official|video|audio|lyrics?|[^a-z0-9]/g, '');

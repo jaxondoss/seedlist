@@ -35,5 +35,19 @@ export function normalizeSpec(spec) {
   out.moods = cleanTags(spec.moods);
   out.vibe_tags = cleanTags(spec.vibe_tags);
   for (const f of ['title', 'artist', 'era', 'vocal_style', 'summary']) out[f] = String(spec[f] ?? '');
+  out.emotion = emotionOf(out);
   return out;
+}
+
+// Thayer's mood model: energy (calm ↔ intense) × valence (sad ↔ happy) → 4 emotions.
+export const EMOTIONS = {
+  happy: { label: 'Happy', blurb: 'high energy, positive' },
+  angry: { label: 'Angry / tense', blurb: 'high energy, negative' },
+  sad: { label: 'Sad', blurb: 'low energy, negative' },
+  relaxed: { label: 'Relaxed', blurb: 'low energy, positive' },
+};
+
+export function emotionOf({ energy, valence }) {
+  if (energy >= 0.5) return valence >= 0.5 ? 'happy' : 'angry';
+  return valence >= 0.5 ? 'relaxed' : 'sad';
 }
