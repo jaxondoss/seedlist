@@ -1,0 +1,25 @@
+{
+  "name": "vibe-playlist",
+  "version": "1.0.0",
+  "description": "Make YouTube playlists from your liked music that match a song's vibe",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node server.js",
+    "demo": "DEMO=1 node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "googleapis": "^191.0.0",
+    "zod": "^4.6.7"
+  }
+}
