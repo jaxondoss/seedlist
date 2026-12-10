@@ -1,5 +1,5 @@
 {
-  "name": "vibe-playlist",
+  "name": "seedlist",
   "version": "1.0.0",
   "description": "Make YouTube playlists from your liked music that match a song's vibe",
   "main": "index.js",

@@ -1,0 +1,171 @@
+import 'dotenv/config';
+import fs from 'node:fs';
+import express from 'express';
+import * as yt from './src/youtube.js';
+import * as ai from './src/ai.js';
+import { specFromFeatures } from './src/heuristic.js';
+import { normalizeSpec } from './src/spec-schema.js';
+import { rankSongs, explain } from './src/match.js';
+import { DEMO_LIBRARY } from './src/demo.js';
+
+const PORT = process.env.PORT || 3000;
+const DEMO = process.env.DEMO === '1' || !yt.googleConfigured();
+const LIB_PATH = 'data/library.json';
+
+// ---------- library storage ----------
+function loadLibrary() {
+  if (DEMO) return { songs: DEMO_LIBRARY, syncedAt: null };
+  return fs.existsSync(LIB_PATH) ? JSON.parse(fs.readFileSync(LIB_PATH, 'utf8')) : { songs: [], syncedAt: null };
+}
+function saveLibrary(lib) {
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(LIB_PATH, JSON.stringify(lib));
+}
+let library = loadLibrary();
+let syncJob = { running: false, step: '', done: 0, total: 0, error: null };
+
+async function syncLibrary() {
+  syncJob = { running: true, step: 'Reading your liked videos…', done: 0, total: 0, error: null };
+  try {
+    const songs = await yt.fetchLikedMusic({
+      onProgress: (scanned, found) => Object.assign(syncJob, { step: `Read ${scanned} liked videos, ${found} are music…` }),
+    });
+    // Keep specs we already made; only new songs cost AI calls.
+    const old = new Map(library.songs.map((s) => [s.id, s.spec]));
+    for (const s of songs) if (old.get(s.id)) s.spec = old.get(s.id);
+    const todo = songs.filter((s) => !s.spec);
+    if (todo.length && ai.aiEnabled()) {
+      Object.assign(syncJob, { step: 'AI is writing vibe specs…', done: 0, total: todo.length });
+      // Save as we go, so a crash halfway doesn't waste finished work.
+      const specs = await ai.specsForSongs(todo, (done, total, partial) => {
+        Object.assign(syncJob, { done, total });
+        for (const s of todo) if (partial[s.id]) s.spec = partial[s.id];
+        saveLibrary({ songs, syncedAt: library.syncedAt });
+      });
+      for (const s of todo) if (specs[s.id]) s.spec = specs[s.id];
+    }
+    library = { songs, syncedAt: new Date().toISOString() };
+    saveLibrary(library);
+    Object.assign(syncJob, { running: false, step: 'Done' });
+  } catch (e) {
+    console.error(e);
+    Object.assign(syncJob, { running: false, error: e.message });
+  }
+}
+
+// ---------- app ----------
+const app = express();
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static('public'));
+
+const wrap = (fn) => (req, res) =>
+  Promise.resolve(fn(req, res)).catch((e) => {
+    console.error(e);
+    res.status(e.status || 500).json({ error: e.message });
+  });
+const fail = (status, message) => Object.assign(new Error(message), { status });
+
+app.get('/api/status', (req, res) => {
+  const withSpec = library.songs.filter((s) => s.spec).length;
+  res.json({
+    demo: DEMO,
+    googleConfigured: yt.googleConfigured(),
+    signedIn: DEMO || yt.isSignedIn(),
+    ai: ai.aiEnabled(),
+    library: { songs: library.songs.length, withSpec, syncedAt: library.syncedAt },
+    sync: syncJob,
+  });
+});
+
+app.get('/auth/google', (req, res) => res.redirect(yt.authUrl()));
+app.get('/oauth2callback', wrap(async (req, res) => {
+  if (!req.query.code) throw fail(400, String(req.query.error || 'Sign-in was cancelled'));
+  await yt.finishSignIn(String(req.query.code));
+  res.redirect('/');
+}));
+app.post('/auth/logout', (req, res) => { yt.signOut(); res.json({ ok: true }); });
+
+app.post('/api/library/sync', (req, res) => {
+  if (DEMO) return res.json({ ok: true, demo: true });
+  if (!yt.isSignedIn()) return res.status(401).json({ error: 'Sign in with Google first.' });
+  if (!syncJob.running) syncLibrary();
+  res.json({ ok: true });
+});
+
+// Seed song -> vibe spec
+app.post('/api/seed', wrap(async (req, res) => {
+  const { type, features, filename, query } = req.body || {};
+  if (type === 'audio') {
+    if (!features?.tempoBpm) throw fail(400, 'Missing audio measurements.');
+    let spec, source = 'ai', note;
+    if (ai.aiEnabled()) {
+      try { spec = await ai.specFromAudio(features, filename); }
+      catch (e) { note = `AI failed (${e.message}); used the audio-only estimate.`; }
+    }
+    if (!spec) { spec = specFromFeatures(features, filename); source = 'audio-only'; }
+    return res.json({ spec, source, note, features });
+  }
+  if (type === 'text') {
+    const q = String(query || '').trim();
+    if (!q) throw fail(400, 'Type a song name or paste a YouTube link.');
+    const videoId = yt.videoIdFromLink(q);
+    let info = null;
+    if (videoId) {
+      info = library.songs.find((s) => s.id === videoId) || null;
+      if (info?.spec) return res.json({ spec: info.spec, source: 'library', excludeId: videoId });
+      if (!info && !DEMO && yt.isSignedIn()) info = await yt.fetchVideo(videoId);
+      if (!info && !ai.aiEnabled()) throw fail(400, 'Could not read that video.');
+    }
+    if (!ai.aiEnabled()) {
+      // Without AI we can only use songs we already have specs for.
+      const hit = library.songs.find((s) => s.spec && `${s.title} ${s.channel}`.toLowerCase().includes(q.toLowerCase()));
+      if (hit) return res.json({ spec: hit.spec, source: 'library', excludeId: hit.id });
+      throw fail(400, 'Writing a spec from a song name needs AI. Add an Anthropic key, or upload the audio file instead.');
+    }
+    const spec = await ai.specFromText(q, info);
+    return res.json({ spec, source: 'ai', excludeId: videoId || undefined });
+  }
+  throw fail(400, 'Unknown seed type.');
+}));
+
+// Vibe spec -> ranked songs
+app.post('/api/match', wrap(async (req, res) => {
+  const { spec: raw, count = 25, useAI = true, excludeId } = req.body || {};
+  if (!raw) throw fail(400, 'Missing spec.');
+  const seed = normalizeSpec(raw);
+  const n = Math.min(100, Math.max(5, Number(count) || 25));
+  const ranked = rankSongs(seed, library.songs, { excludeId });
+  if (!ranked.length) throw fail(400, 'Your library has no songs with vibe specs yet. Sync it first.');
+
+  const shape = (s, reason) => ({
+    id: s.id, title: s.title, channel: s.channel, thumbnail: s.thumbnail,
+    score: Math.round(s.score * 100), parts: s.parts, reason, spec: s.spec,
+  });
+  let picks, method = 'score', note;
+  if (useAI && ai.aiEnabled()) {
+    try {
+      const pool = ranked.slice(0, Math.max(40, n * 2));
+      const byId = new Map(pool.map((s) => [s.id, s]));
+      picks = (await ai.aiPick(seed, pool, n)).map((p) => shape(byId.get(p.id), p.reason));
+      method = 'ai';
+    } catch (e) {
+      note = `AI pick failed (${e.message}); showing the score ranking.`;
+    }
+  }
+  picks ??= ranked.slice(0, n).map((s) => shape(s, explain(seed, s)));
+  res.json({ picks, method, note, librarySize: library.songs.length });
+}));
+
+app.post('/api/playlist', wrap(async (req, res) => {
+  const { title, description = '', privacy = 'private', videoIds } = req.body || {};
+  if (!title || !Array.isArray(videoIds) || !videoIds.length) throw fail(400, 'Need a name and at least one song.');
+  if (!['private', 'unlisted', 'public'].includes(privacy)) throw fail(400, 'Bad privacy setting.');
+  if (DEMO) return res.json({ demo: true, added: videoIds.length, url: null });
+  if (!yt.isSignedIn()) throw fail(401, 'Sign in with Google first.');
+  res.json(await yt.createPlaylist({ title: String(title).slice(0, 150), description: String(description).slice(0, 4000), privacy, videoIds }));
+}));
+
+app.listen(PORT, () => {
+  console.log(`\n  Seedlist running at http://localhost:${PORT}`);
+  console.log(`  Mode: ${DEMO ? 'DEMO (sample library)' : 'YouTube'} · AI: ${ai.aiEnabled() ? 'on' : 'off'}\n`);
+});

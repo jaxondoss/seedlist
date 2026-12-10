@@ -1,0 +1,39 @@
+import { z } from 'zod';
+
+// The "vibe spec": one shared fingerprint for every song, so any two songs can be compared.
+export const SpecSchema = z.object({
+  title: z.string().describe('Best guess of the song title'),
+  artist: z.string().describe('Best guess of the artist, or "" if unknown'),
+  genres: z.array(z.string()).describe('2-4 specific genres, most specific first, lowercase (e.g. "dream pop", "shoegaze")'),
+  moods: z.array(z.string()).describe('2-4 emotional moods, lowercase (e.g. "melancholic", "euphoric")'),
+  vibe_tags: z.array(z.string()).describe('3-6 vivid listening-context tags, lowercase (e.g. "late-night drive", "gym", "rainy day")'),
+  energy: z.number().describe('0 = calm/ambient, 1 = intense/aggressive'),
+  valence: z.number().describe('0 = sad/dark, 1 = happy/bright'),
+  danceability: z.number().describe('0 = not danceable, 1 = made for dancing'),
+  acousticness: z.number().describe('0 = fully electronic/produced, 1 = fully acoustic'),
+  instrumentalness: z.number().describe('0 = vocals throughout, 1 = no vocals'),
+  tempo_bpm: z.number().describe('Approximate tempo in BPM'),
+  era: z.string().describe('Decade of the sound, e.g. "2010s"'),
+  vocal_style: z.string().describe('Short description, e.g. "breathy female", "rap", "none"'),
+  summary: z.string().describe('One sentence describing the vibe'),
+  confidence: z.number().describe('0-1: how sure you are about this spec'),
+});
+
+export const NUMERIC_FIELDS = ['energy', 'valence', 'danceability', 'acousticness', 'instrumentalness'];
+
+const clamp01 = (x) => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0.5);
+const cleanTags = (arr) => [...new Set((arr ?? []).map((t) => String(t).toLowerCase().trim()).filter(Boolean))].slice(0, 6);
+
+/** Make any spec safe to use: numbers in range, tags lowercase and de-duplicated. */
+export function normalizeSpec(spec) {
+  const out = { ...spec };
+  for (const f of NUMERIC_FIELDS) out[f] = clamp01(Number(spec[f]));
+  out.confidence = clamp01(Number(spec.confidence ?? 0.5));
+  const bpm = Number(spec.tempo_bpm);
+  out.tempo_bpm = Number.isFinite(bpm) && bpm > 30 && bpm < 260 ? Math.round(bpm) : 0;
+  out.genres = cleanTags(spec.genres);
+  out.moods = cleanTags(spec.moods);
+  out.vibe_tags = cleanTags(spec.vibe_tags);
+  for (const f of ['title', 'artist', 'era', 'vocal_style', 'summary']) out[f] = String(spec[f] ?? '');
+  return out;
+}
