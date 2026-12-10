@@ -4,79 +4,38 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Seedlist</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="object.css" />
 </head>
 <body>
-  <div id="splash" hidden></div>
-  <header>
-    <h1>Seedlist</h1>
-    <p class="sub">Pick a song. Get a playlist of songs from your likes that feel the same.</p>
-    <div id="status" class="status"></div>
-  </header>
+  <div id="stage" class="stage">
+    <div class="hud tl">
+      <div class="brand">SEEDLIST</div>
+      <div id="status" class="pills"></div>
+      <div id="library" class="library"></div>
+    </div>
+    <a class="hud tr" href="classic.html">List view</a>
 
-  <main>
-    <section class="card" id="library">
-      <h2><span class="num">1</span> Your liked music</h2>
-      <div id="libraryBody"></div>
-    </section>
+    <div id="tooltip" class="tooltip" hidden></div>
+    <div id="dropHint" class="drophint" hidden>Drop to plant this song</div>
 
-    <section class="card" id="seed">
-      <h2><span class="num">2</span> The song you want more of</h2>
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="upload" role="tab">Upload audio</button>
-        <button class="tab" data-tab="text" role="tab">Song name or YouTube link</button>
-      </div>
-      <div id="tab-upload" class="tabpane">
-        <label id="drop" class="drop">
-          <input id="file" type="file" accept="audio/*" hidden />
-          <strong>Drop an audio file here</strong> or click to choose (MP3, WAV, M4A…)
-          <small>The file is analysed in your browser. Only the measurements are sent, never the audio.</small>
-        </label>
-      </div>
-      <div id="tab-text" class="tabpane" hidden>
-        <form id="textForm" class="row">
-          <input id="query" placeholder="e.g. Midnight City by M83, or https://youtu.be/…" autocomplete="off" />
-          <button class="primary" type="submit">Get vibe</button>
-        </form>
-      </div>
-      <div id="seedMsg" class="msg"></div>
-    </section>
-
-    <section class="card" id="specCard" hidden>
-      <h2><span class="num">3</span> Vibe spec <small id="specSource"></small></h2>
-      <div id="spec"></div>
-      <div class="row controls">
-        <label>Songs <input id="count" type="number" min="5" max="100" value="25" /></label>
-        <label class="check"><input id="useAI" type="checkbox" checked /> AI picks the final list</label>
-        <button class="primary" id="matchBtn">Find matching songs</button>
-      </div>
-    </section>
-
-    <section class="card" id="results" hidden>
-      <h2><span class="num">4</span> Your playlist <small id="resultInfo"></small></h2>
-      <ol id="list" class="list"></ol>
-      <div class="row controls">
+    <div class="hud bottom">
+      <p id="msg" class="msg">Drop a song on the shards, or type one below.</p>
+      <form id="bar" class="bar">
+        <button type="button" id="uploadBtn" class="ghost">Upload song</button>
+        <input id="query" placeholder="or type a song / paste a YouTube link" autocomplete="off" />
+        <button type="submit" id="goBtn">Go</button>
+        <label class="mini">Songs <input id="count" type="number" min="5" max="100" value="25" /></label>
+        <label class="mini" id="aiWrap"><input id="useAI" type="checkbox" checked /> AI picks</label>
+        <span class="sep"></span>
         <input id="plName" placeholder="Playlist name" />
-        <select id="privacy">
-          <option value="private">Private</option>
-          <option value="unlisted">Unlisted</option>
-          <option value="public">Public</option>
+        <select id="privacy" aria-label="Privacy">
+          <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
         </select>
-        <button class="primary" id="createBtn">Create on YouTube</button>
-      </div>
-      <div id="createMsg" class="msg"></div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { startSplash } from './splash.js';
-    // Show the welcome screen once per browser session
-    if (!sessionStorage.getItem('seenSplash')) {
-      const el = document.getElementById('splash');
-      el.hidden = false;
-      startSplash(el, () => { sessionStorage.setItem('seenSplash', '1'); el.classList.add('gone'); setTimeout(() => el.remove(), 400); });
-    }
-  </script>
-  <script type="module" src="app.js"></script>
+        <button type="button" id="createBtn" class="primary" disabled>Create playlist</button>
+      </form>
+    </div>
+    <input id="file" type="file" accept="audio/*" hidden />
+  </div>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
