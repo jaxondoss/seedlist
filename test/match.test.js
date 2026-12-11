@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { tempoSimilarity, tagSimilarity, rankSongs, similarity } from '../src/match.js';
-import { genreSimilarity, genrePairScore, isElectronic, resolveGenre } from '../src/genres.js';
+import { genreSimilarity, genrePairScore, treeScore, isElectronic, resolveGenre } from '../src/genres.js';
 import { toCamelot, keySimilarity } from '../src/camelot.js';
 import { normalizeSpec } from '../src/spec-schema.js';
 import { specFromFeatures, guessTitleArtist } from '../src/heuristic.js';
@@ -133,13 +133,19 @@ test('camelot: same > neighbour/relative > diagonal > clash; unknown is skipped'
 });
 
 test('genre tree: same > parent > siblings > cousins > other family', () => {
-  const same = genrePairScore('tech house', 'tech house');
-  const parent = genrePairScore('tech house', 'house');
-  const sib = genrePairScore('tech house', 'deep house');
-  const cousin = genrePairScore('tech house', 'melodic techno');
-  const far = genrePairScore('tech house', 'punk');
+  const same = treeScore('tech house', 'tech house');
+  const parent = treeScore('tech house', 'house');
+  const sib = treeScore('tech house', 'deep house');
+  const cousin = treeScore('tech house', 'melodic techno');
+  const far = treeScore('tech house', 'punk');
   assert.ok(same > parent && parent > sib && sib > cousin && cousin > far, [same, parent, sib, cousin, far].join(' '));
-  assert.ok(genrePairScore('dance pop', 'house') > genrePairScore('punk', 'house'), 'pop sits nearer house than punk');
+});
+
+test('genre: shared words lead, the tree only breaks ties when no word is shared', () => {
+  assert.equal(genrePairScore('dream pop', 'dream pop'), 1);
+  assert.equal(genrePairScore('nu disco', 'disco'), 0.5);
+  assert.ok(genrePairScore('edm', 'electro house') > genrePairScore('edm', 'punk'));
+  assert.ok(genrePairScore('edm', 'electro house') <= 0.3);
 });
 
 test('genre tree: finds genres inside longer names and knows electronic', () => {
@@ -175,4 +181,25 @@ test('the Seedlist 100 is complete and labeled', async () => {
   // Your own copy of a song wins; the library copy is not added twice.
   const mine = [{ id: '4NRXx6U8ABQ', title: 'Blinding Lights', channel: 'The Weeknd', spec: byTitle('Blinding Lights') }];
   assert.equal(withSeedLibrary(mine).length, 100);
+});
+
+test('calibration: random pair ~40%, group-mate ~80%, labels in order', async () => {
+  const { toPercent, labelFor } = await import('../src/calibrate.js');
+  assert.equal(toPercent(0.545), 40);
+  assert.ok(toPercent(0.76) >= 75 && toPercent(0.76) <= 82);
+  assert.equal(toPercent(1), 100);
+  assert.equal(toPercent(-1), 0);
+  for (let r = 0; r < 1; r += 0.05) assert.ok(toPercent(r + 0.05) >= toPercent(r), 'never goes down');
+  assert.deepEqual([95, 85, 70, 30].map(labelFor), ['Twin', 'Close', 'Cousin', 'Distant']);
+});
+
+test('feedback: removing a song pushes it down for that seed, keeping lifts it', async () => {
+  const { record, applyFeedback, adjustment } = await import('../src/feedback.js');
+  const fb = { pairs: {}, songs: {} };
+  const ranked = [{ id: 'a', score: 0.8 }, { id: 'b', score: 0.78 }];
+  record(fb, 'seed1', 'a', 'remove');
+  assert.deepEqual(applyFeedback(fb, 'seed1', ranked).map((s) => s.id), ['b', 'a']);
+  assert.ok(adjustment(fb, 'other', 'a') < 0 && adjustment(fb, 'other', 'a') > -0.01, 'small effect on other seeds');
+  for (let i = 0; i < 10; i++) record(fb, 'seed1', 'b', 'keep');
+  assert.equal(fb.pairs['seed1|b'], 3, 'capped');
 });

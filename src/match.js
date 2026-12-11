@@ -50,9 +50,9 @@ export function similarity(seed, spec) {
   };
   // Skip any part the seed (or, for key, either song) has no info for. Weights: docs/research/matching.md.
   const w = {
-    sound: 0.35,
+    sound: 0.3,
     tempo: seed.tempo_bpm ? 0.1 : 0,
-    genre: seed.genres.length ? 0.25 : 0,
+    genre: seed.genres.length ? 0.3 : 0,
     mood: seed.moods.length + seed.vibe_tags.length ? 0.1 : 0,
     emotion: 0.1,
     key: parts.key === null ? 0 : 0.1,

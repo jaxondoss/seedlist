@@ -7,6 +7,8 @@ import { specFromFeatures } from './src/heuristic.js';
 import { normalizeSpec } from './src/spec-schema.js';
 import { rankSongs, explain } from './src/match.js';
 import { DEMO_LIBRARY, withSeedLibrary } from './src/demo.js';
+import { toPercent, labelFor } from './src/calibrate.js';
+import { loadFeedback, saveFeedback, record, applyFeedback, seedKeyOf } from './src/feedback.js';
 
 const PORT = process.env.PORT || 3000;
 const DEMO = process.env.DEMO === '1' || !yt.googleConfigured();
@@ -136,27 +138,43 @@ app.post('/api/match', wrap(async (req, res) => {
   if (!raw) throw fail(400, 'Missing spec.');
   const seed = normalizeSpec(raw);
   const n = Math.min(100, Math.max(5, Number(count) || 25));
-  const ranked = rankSongs(seed, pool(), { excludeId });
+  const seedKey = seedKeyOf(seed);
+  const ranked = applyFeedback(feedback, seedKey, rankSongs(seed, pool(), { excludeId }));
   if (!ranked.length) throw fail(400, 'Your library has no songs with vibe specs yet. Sync it first.');
 
-  const shape = (s, reason) => ({
-    id: s.id, title: s.title, channel: s.channel, thumbnail: s.thumbnail,
-    score: Math.round(s.score * 100), parts: s.parts, reason, spec: s.spec,
-  });
+  const shape = (s, reason) => {
+    const score = toPercent(s.score);
+    return {
+      id: s.id, title: s.title, channel: s.channel, thumbnail: s.thumbnail,
+      // The real YouTube video, when known. Library songs without one are found by search at playlist time.
+      videoId: s.spec.youtube_id || (s.id.startsWith('lib') ? null : s.id),
+      score, label: labelFor(score), raw: +s.score.toFixed(3), parts: s.parts, reason, spec: s.spec,
+    };
+  };
   let picks, method = 'score', note;
   if (useAI && ai.aiEnabled()) {
     try {
-      const pool = ranked.slice(0, Math.max(40, n * 2));
-      const byId = new Map(pool.map((s) => [s.id, s]));
-      picks = (await ai.aiPick(seed, pool, n)).map((p) => shape(byId.get(p.id), p.reason));
+      const shortlist = ranked.slice(0, Math.max(40, n * 2));
+      const byId = new Map(shortlist.map((s) => [s.id, s]));
+      picks = (await ai.aiPick(seed, shortlist, n)).map((p) => shape(byId.get(p.id), p.reason));
       method = 'ai';
     } catch (e) {
       note = `AI pick failed (${e.message}); showing the score ranking.`;
     }
   }
   picks ??= ranked.slice(0, n).map((s) => shape(s, explain(seed, s)));
-  res.json({ picks, method, note, librarySize: pool().length });
+  res.json({ picks, method, note, seedKey, librarySize: pool().length });
 }));
+
+// You removed a song from a list (or kept it in a playlist): remember it, locally.
+const feedback = loadFeedback();
+app.post('/api/feedback', (req, res) => {
+  const { seedKey, songId, kind } = req.body || {};
+  if (!seedKey || !songId || !['remove', 'keep'].includes(kind)) return res.status(400).json({ error: 'Need seedKey, songId and kind (remove|keep).' });
+  record(feedback, String(seedKey).slice(0, 80), String(songId).slice(0, 40), kind);
+  saveFeedback(feedback);
+  res.json({ ok: true });
+});
 
 app.post('/api/playlist', wrap(async (req, res) => {
   const { title, description = '', privacy = 'private', videoIds } = req.body || {};

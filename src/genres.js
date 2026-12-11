@@ -54,23 +54,40 @@ export function resolveGenre(g) {
 
 const path = (g) => { const p = []; for (let x = g; x; x = PARENT[x]) p.push(x); return p; };
 
-/** 1 = same genre, 0.8 parent/child, 0.7 siblings, 0.5 one more step, then lower; other families use BRIDGES. */
+const words = (t) => clean(t).split(/[\s\-/&,]+/).filter((x) => x.length > 2);
+
+/**
+ * Same name = 1, a shared word ("deep house" / "tech house") = 0.5.
+ * When no word is shared, the family tree gives a small score (max 0.3) so "edm" still
+ * sits nearer "electro house" than "punk". Benchmarked: the tree alone ranked worse
+ * than shared words on the Seedlist 100 (see docs/AUDIT.md), so it is only a fallback.
+ */
+const pairCache = new Map();
 export function genrePairScore(a, b) {
+  const k = a + '|' + b;
+  let v = pairCache.get(k);
+  if (v === undefined) { v = pairScore(a, b); if (pairCache.size < 50000) pairCache.set(k, v); }
+  return v;
+}
+function pairScore(a, b) {
+  if (clean(a) === clean(b)) return 1;
+  if (words(a).some((x) => words(b).includes(x))) return 0.5;
+  return 0.3 * treeScore(a, b);
+}
+
+/** 1 same, 0.45 parent/child, 0.3 siblings, then 0.15, 0.1; other families use BRIDGES (unlisted = 0.02). */
+export function treeScore(a, b) {
   const ra = resolveGenre(a), rb = resolveGenre(b);
-  if (!ra || !rb) {
-    const w = (t) => clean(t).split(/[\s\-/&,]+/).filter((x) => x.length > 2);
-    if (clean(a) === clean(b)) return 1;
-    return w(a).some((x) => w(b).includes(x)) ? 0.5 : 0;
-  }
+  if (!ra || !rb) return 0;
   if (ra === rb) return 1;
   const pa = path(ra), pb = path(rb);
   const common = pa.find((x) => pb.includes(x));
   if (common) {
     const steps = pa.indexOf(common) + pb.indexOf(common);
-    return [1, 0.8, 0.7, 0.5, 0.4][steps] ?? 0.3;
+    return [1, 0.45, 0.3, 0.15, 0.1][steps] ?? 0.05;
   }
   const roots = [pa.at(-1), pb.at(-1)].sort().join('|');
-  return BRIDGES[roots] ?? 0.1;
+  return BRIDGES[roots] ?? 0.02;
 }
 
 /** Closeness of two genre lists: each genre's best match, averaged both ways. */
@@ -83,6 +100,10 @@ export function genreSimilarity(a = [], b = []) {
 }
 
 /** True when any genre sits under electronic (house, techno, ...): tempo is matched strictly then. */
+const elecCache = new Map();
 export function isElectronic(genres = []) {
-  return genres.some((g) => { const r = resolveGenre(g); return r && path(r).includes('electronic'); });
+  return genres.some((g) => {
+    if (!elecCache.has(g)) { const r = resolveGenre(g); elecCache.set(g, !!r && path(r).includes('electronic')); }
+    return elecCache.get(g);
+  });
 }
