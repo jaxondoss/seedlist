@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tempoSimilarity, tagSimilarity, rankSongs } from '../src/match.js';
+import { tempoSimilarity, tagSimilarity, rankSongs, similarity } from '../src/match.js';
+import { genreSimilarity, genrePairScore, isElectronic, resolveGenre } from '../src/genres.js';
+import { toCamelot, keySimilarity } from '../src/camelot.js';
 import { normalizeSpec } from '../src/spec-schema.js';
 import { specFromFeatures, guessTitleArtist } from '../src/heuristic.js';
 import { isMusic, videoIdFromLink, toSong } from '../src/youtube.js';
@@ -9,10 +11,17 @@ import { DEMO_LIBRARY } from '../src/demo.js';
 const byTitle = (t) => DEMO_LIBRARY.find((s) => s.title === t).spec;
 const top = (seed, n) => rankSongs(seed, DEMO_LIBRARY).slice(0, n).map((s) => s.title);
 
-test('tempo: equal is 1, half/double time counts as close, far apart is 0', () => {
+test('tempo: equal is 1, half/double time counts at 0.8, far apart is 0', () => {
   assert.equal(tempoSimilarity(120, 120), 1);
-  assert.ok(tempoSimilarity(140, 70) > 0.95);
+  assert.equal(tempoSimilarity(140, 70), 0.8);
   assert.equal(tempoSimilarity(60, 180), 0);
+});
+
+test('tempo: house is strict, pop is loose', () => {
+  assert.equal(tempoSimilarity(124, 126, true), 1);          // ±2 BPM: mixes cleanly
+  assert.ok(tempoSimilarity(124, 128, true) > 0.8);          // +4 BPM still mixes
+  assert.equal(tempoSimilarity(124, 134, true), 0);          // +10 BPM is too far for house
+  assert.ok(tempoSimilarity(124, 134, false) > 0.8);         // ...but fine for pop
 });
 
 test('tags: exact > shared word > nothing', () => {
@@ -99,4 +108,57 @@ test('emotion: same corner scores 1, neighbour 0.4, opposite 0', async () => {
 test('emotion: borderline songs are not punished for a tiny difference', async () => {
   const { emotionSimilarity } = await import('../src/match.js');
   assert.equal(emotionSimilarity({ energy: 0.55, valence: 0.35 }, { energy: 0.45, valence: 0.6 }), 1);
+});
+
+test('camelot: reads Camelot codes and key names', () => {
+  assert.equal(toCamelot('8a'), '8A');
+  assert.equal(toCamelot('A minor'), '8A');
+  assert.equal(toCamelot('Am'), '8A');
+  assert.equal(toCamelot('C major'), '8B');
+  assert.equal(toCamelot('F#m'), '11A');
+  assert.equal(toCamelot('Db'), '3B');
+  assert.equal(toCamelot('banana'), null);
+});
+
+test('camelot: same > neighbour/relative > diagonal > clash; unknown is skipped', () => {
+  assert.equal(keySimilarity('8A', '8A'), 1);
+  assert.equal(keySimilarity('8A', '9A'), 0.85);
+  assert.equal(keySimilarity('12A', '1A'), 0.85);            // wraps round the clock
+  assert.equal(keySimilarity('8A', '8B'), 0.85);             // A minor ↔ C major
+  assert.equal(keySimilarity('8A', '9B'), 0.5);
+  assert.equal(keySimilarity('8A', '2B'), 0.15);
+  assert.equal(keySimilarity('8A', ''), null);
+});
+
+test('genre tree: same > parent > siblings > cousins > other family', () => {
+  const same = genrePairScore('tech house', 'tech house');
+  const parent = genrePairScore('tech house', 'house');
+  const sib = genrePairScore('tech house', 'deep house');
+  const cousin = genrePairScore('tech house', 'melodic techno');
+  const far = genrePairScore('tech house', 'punk');
+  assert.ok(same > parent && parent > sib && sib > cousin && cousin > far, [same, parent, sib, cousin, far].join(' '));
+  assert.ok(genrePairScore('dance pop', 'house') > genrePairScore('punk', 'house'), 'pop sits nearer house than punk');
+});
+
+test('genre tree: finds genres inside longer names and knows electronic', () => {
+  assert.equal(resolveGenre('Melodic House & Techno'), 'melodic house');
+  assert.equal(resolveGenre('Hip-Hop'), 'hip hop');
+  assert.ok(isElectronic(['afro house']) && !isElectronic(['indie rock']));
+  assert.ok(genreSimilarity(['deep house'], ['house', 'nu disco']) > genreSimilarity(['deep house'], ['indie rock']));
+});
+
+test('key only counts when both songs have one', () => {
+  const base = normalizeSpec({ title: 'x', artist: 'y', genres: ['house'], moods: ['warm'], vibe_tags: [], energy: 0.7, valence: 0.6, danceability: 0.8, acousticness: 0.1, instrumentalness: 0.3, tempo_bpm: 124, confidence: 0.9 });
+  const withKey = (k) => ({ ...base, key: k });
+  assert.ok(similarity(withKey('8A'), withKey('8A')).score > similarity(withKey('8A'), withKey('2B')).score);
+  assert.equal(similarity(base, withKey('8A')).parts.key, null);
+});
+
+test('variety: no more than 2 songs per artist near the top', () => {
+  const mk = (id, artist, e) => ({ id, title: id, channel: artist, spec: normalizeSpec({ title: id, artist, genres: ['house'], moods: [], vibe_tags: [], energy: e, valence: 0.5, danceability: 0.8, acousticness: 0.1, instrumentalness: 0.5, tempo_bpm: 124, confidence: 1 }) });
+  const songs = [mk('a1', 'A', 0.70), mk('a2', 'A', 0.71), mk('a3', 'A', 0.72), mk('b1', 'B', 0.4)];
+  const out = rankSongs({ ...songs[0].spec, title: 'seed' }, songs).map((s) => s.id);
+  assert.equal(out.filter((id) => id.startsWith('a')).length, 3);
+  assert.equal(out.at(-1)[0], 'a', out.join(','));          // A's third song drops to the bottom
+  assert.ok(out.indexOf('b1') < 3, out.join(','));
 });

@@ -1,13 +1,25 @@
 // Scores how close each library song is to the seed song's vibe spec.
 import { NUMERIC_FIELDS } from './spec-schema.js';
+import { genreSimilarity, isElectronic } from './genres.js';
+import { keySimilarity, toCamelot } from './camelot.js';
 
 const WEIGHTS = { energy: 3, valence: 2.5, danceability: 2, acousticness: 1.5, instrumentalness: 1 };
 
-/** 1 when equal; allows half/double time (a 70 BPM ballad "feels" like 140). */
-export function tempoSimilarity(a, b) {
+// Tempo tolerance by genre (docs/research/matching.md §2): [perfect within, zero at], as a share of the BPM.
+const TEMPO_TOL = { strict: [0.025, 0.08], loose: [0.05, 0.25] };
+
+/**
+ * 1 when close enough to mix. House/electronic is strict (±3 BPM at 124 is perfect, ±8% is 0);
+ * pop/rock is loose. Half/double time still counts, at 0.8 (tempo detectors often get this wrong).
+ */
+export function tempoSimilarity(a, b, strict = false) {
   if (!a || !b) return 0.5;
-  const diff = Math.min(...[b, b * 2, b / 2].map((x) => Math.abs(a - x) / a));
-  return Math.max(0, 1 - diff / 0.25);
+  const [full, zero] = TEMPO_TOL[strict ? 'strict' : 'loose'];
+  const score = (x) => {
+    const d = Math.abs(a - x) / a;
+    return d <= full ? 1 : Math.max(0, 1 - (d - full) / (zero - full));
+  };
+  return Math.max(score(b), 0.8 * score(b * 2), 0.8 * score(b / 2));
 }
 
 const words = (t) => t.split(/[\s\-/&,]+/).filter((w) => w.length > 2);
@@ -30,13 +42,21 @@ export function similarity(seed, spec) {
   }
   const parts = {
     sound: num / wsum,
-    tempo: tempoSimilarity(seed.tempo_bpm, spec.tempo_bpm),
-    genre: tagSimilarity(seed.genres, spec.genres),
+    tempo: tempoSimilarity(seed.tempo_bpm, spec.tempo_bpm, isElectronic(seed.genres) && isElectronic(spec.genres)),
+    genre: genreSimilarity(seed.genres, spec.genres),
     mood: tagSimilarity([...seed.moods, ...seed.vibe_tags], [...spec.moods, ...spec.vibe_tags]),
     emotion: emotionSimilarity(seed, spec),
+    key: keySimilarity(seed.key, spec.key),
   };
-  // Skip any part the seed has no info for (e.g. no genre from an audio-only estimate).
-  const w = { sound: 0.4, tempo: seed.tempo_bpm ? 0.1 : 0, genre: seed.genres.length ? 0.25 : 0, mood: seed.moods.length + seed.vibe_tags.length ? 0.15 : 0, emotion: 0.1 };
+  // Skip any part the seed (or, for key, either song) has no info for. Weights: docs/research/matching.md.
+  const w = {
+    sound: 0.35,
+    tempo: seed.tempo_bpm ? 0.1 : 0,
+    genre: seed.genres.length ? 0.25 : 0,
+    mood: seed.moods.length + seed.vibe_tags.length ? 0.1 : 0,
+    emotion: 0.1,
+    key: parts.key === null ? 0 : 0.1,
+  };
   let total = 0, score = 0;
   for (const k in w) { total += w[k]; score += w[k] * parts[k]; }
   score /= total;
@@ -57,13 +77,26 @@ export function emotionSimilarity(a, b) {
 
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)|\[.*?\]|official|video|audio|lyrics?|[^a-z0-9]/g, '');
 
-/** Rank library songs by similarity, leaving out the seed song itself. */
-export function rankSongs(seed, songs, { excludeId } = {}) {
+const artistOf = (s) => (s.spec.artist || s.channel || '').toLowerCase().replace(/\s*-\s*topic$|vevo$/g, '').trim();
+
+/**
+ * Rank library songs by similarity, leaving out the seed song itself.
+ * Variety: after an artist's first `maxPerArtist` songs, their other songs move below everyone else's.
+ */
+export function rankSongs(seed, songs, { excludeId, maxPerArtist = 2 } = {}) {
   const seedTitle = seed.title ? norm(seed.title) : null;
-  return songs
+  const ranked = songs
     .filter((s) => s.spec && s.id !== excludeId && !(seedTitle && seedTitle.length > 3 && norm(s.title).includes(seedTitle)))
     .map((s) => ({ ...s, ...similarity(seed, s.spec) }))
     .sort((a, b) => b.score - a.score);
+  if (!maxPerArtist) return ranked;
+  const seen = {}, main = [], extra = [];
+  for (const s of ranked) {
+    const a = artistOf(s);
+    seen[a] = (seen[a] || 0) + 1;
+    (a && seen[a] > maxPerArtist ? extra : main).push(s);
+  }
+  return [...main, ...extra];
 }
 
 /** A short plain-English reason, used when AI picking is off. */
@@ -74,5 +107,8 @@ export function explain(seed, song) {
   if (shared.length) bits.push(shared.slice(0, 2).join(' / '));
   if (sharedMood.length) bits.push(sharedMood.slice(0, 2).join(', '));
   if (Math.abs(seed.energy - song.spec.energy) < 0.12) bits.push('same energy');
+  const k = keySimilarity(seed.key, song.spec.key);
+  if (k >= 0.85) bits.push(`key ${toCamelot(song.spec.key)}`);
+  if (seed.tempo_bpm && song.spec.tempo_bpm && Math.abs(seed.tempo_bpm - song.spec.tempo_bpm) <= 3) bits.push(`${Math.round(song.spec.tempo_bpm)} BPM`);
   return bits.length ? `Shares: ${bits.join(' · ')}` : 'Similar overall sound';
 }
