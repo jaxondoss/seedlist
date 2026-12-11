@@ -108,7 +108,9 @@ app.post('/api/seed', wrap(async (req, res) => {
       catch (e) { note = `AI failed (${e.message}); used the audio-only estimate.`; }
     }
     if (!spec) { spec = specFromFeatures(features, filename); source = 'audio-only'; }
-    return res.json({ spec, source, note, features });
+    // The measured key is more trustworthy than a guess: use it for Camelot matching.
+    if (features.key && features.mode) spec.key = `${features.key} ${features.mode}`;
+    return res.json({ spec: normalizeSpec(spec), source, note, features });
   }
   if (type === 'text') {
     const q = String(query || '').trim();

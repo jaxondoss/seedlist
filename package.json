@@ -11,7 +11,8 @@
     "start": "node server.js",
     "demo": "DEMO=1 node server.js",
     "library-playlist": "node scripts/library-playlist.js",
-    "benchmark": "node test/benchmark.js"
+    "benchmark": "node test/benchmark.js",
+    "e2e": "node test/e2e.cjs"
   },
   "keywords": [],
   "author": "",
