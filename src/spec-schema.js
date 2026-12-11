@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { toCamelot } from './camelot.js';
 
 // The "vibe spec": one shared fingerprint for every song, so any two songs can be compared.
 export const SpecSchema = z.object({
@@ -15,6 +16,9 @@ export const SpecSchema = z.object({
   tempo_bpm: z.number().describe('Approximate tempo in BPM'),
   era: z.string().describe('Decade of the sound, e.g. "2010s"'),
   vocal_style: z.string().describe('Short description, e.g. "breathy female", "rap", "none"'),
+  key: z.string().describe('Musical key as a Camelot code like "8A" (A minor) or "8B" (C major); "" if unsure'),
+  instruments: z.array(z.string()).describe('2-5 main sounds, lowercase (e.g. "four-on-the-floor kick", "rhodes", "distorted guitar")'),
+  structure: z.string().describe('Shape of the track, e.g. "club: long intro → groove → break → drop → outro" or "verse → chorus → bridge"'),
   summary: z.string().describe('One sentence describing the vibe'),
   confidence: z.number().describe('0-1: how sure you are about this spec'),
 });
@@ -34,7 +38,11 @@ export function normalizeSpec(spec) {
   out.genres = cleanTags(spec.genres);
   out.moods = cleanTags(spec.moods);
   out.vibe_tags = cleanTags(spec.vibe_tags);
-  for (const f of ['title', 'artist', 'era', 'vocal_style', 'summary']) out[f] = String(spec[f] ?? '');
+  for (const f of ['title', 'artist', 'era', 'vocal_style', 'summary', 'structure']) out[f] = String(spec[f] ?? '');
+  out.key = toCamelot(spec.key) || '';
+  out.instruments = cleanTags(spec.instruments);
+  out.set_role = SET_ROLES.includes(spec.set_role) ? spec.set_role : setRoleOf(out);
+  if (spec.youtube_id) out.youtube_id = String(spec.youtube_id);
   out.emotion = emotionOf(out);
   return out;
 }
@@ -50,4 +58,10 @@ export const EMOTIONS = {
 export function emotionOf({ energy, valence }) {
   if (energy >= 0.5) return valence >= 0.5 ? 'happy' : 'angry';
   return valence >= 0.5 ? 'relaxed' : 'sad';
+}
+
+// Where a track fits in a DJ set, from its energy (Mixed In Key's 1-10 scale, ÷10). See docs/research/matching.md §3.
+export const SET_ROLES = ['warm-up', 'build', 'peak', 'cool-down'];
+export function setRoleOf({ energy }) {
+  return energy >= 0.8 ? 'peak' : energy >= 0.55 ? 'build' : 'warm-up';
 }

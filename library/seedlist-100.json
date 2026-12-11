@@ -1,0 +1,4435 @@
+[
+ {
+  "id": "lib001",
+  "title": "Cola",
+  "channel": "CamelPhat & Elderbrook",
+  "style": "house",
+  "year": 2017,
+  "thumbnail": "",
+  "spec": {
+   "title": "Cola",
+   "artist": "CamelPhat & Elderbrook",
+   "genres": [
+    "deep house",
+    "tech house"
+   ],
+   "moods": [
+    "hypnotic",
+    "moody"
+   ],
+   "vibe_tags": [
+    "late night",
+    "club"
+   ],
+   "energy": 0.7,
+   "valence": 0.38,
+   "danceability": 0.82,
+   "acousticness": 0.03,
+   "instrumentalness": 0.35,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "rolling bass",
+    "four-on-the-floor kick",
+    "vocal hook",
+    "dark pad"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A rolling minor bassline under a half-spoken hook: tension that never fully releases.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib002",
+  "title": "Losing It",
+  "channel": "FISHER",
+  "style": "house",
+  "year": 2018,
+  "thumbnail": "",
+  "spec": {
+   "title": "Losing It",
+   "artist": "FISHER",
+   "genres": [
+    "tech house"
+   ],
+   "moods": [
+    "playful",
+    "energetic"
+   ],
+   "vibe_tags": [
+    "festival",
+    "club"
+   ],
+   "energy": 0.88,
+   "valence": 0.62,
+   "danceability": 0.86,
+   "acousticness": 0.02,
+   "instrumentalness": 0.85,
+   "tempo_bpm": 125,
+   "key": "",
+   "instruments": [
+    "punchy kick",
+    "bass stab",
+    "vocal shout",
+    "riser"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2010s",
+   "vocal_style": "none",
+   "summary": "Almost no melody; the 60-second build-up and the bass stab are the hook.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib003",
+  "title": "You Little Beauty",
+  "channel": "FISHER",
+  "style": "house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "You Little Beauty",
+   "artist": "FISHER",
+   "genres": [
+    "tech house"
+   ],
+   "moods": [
+    "cheeky",
+    "energetic"
+   ],
+   "vibe_tags": [
+    "festival",
+    "club"
+   ],
+   "energy": 0.86,
+   "valence": 0.65,
+   "danceability": 0.85,
+   "acousticness": 0.02,
+   "instrumentalness": 0.8,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "punchy kick",
+    "bouncy bass",
+    "vocal chop",
+    "clap"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Bouncy offbeat bass and a cheeky vocal chop: built to make a crowd jump.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib004",
+  "title": "Deep End",
+  "channel": "John Summit",
+  "style": "house",
+  "year": 2020,
+  "thumbnail": "",
+  "spec": {
+   "title": "Deep End",
+   "artist": "John Summit",
+   "genres": [
+    "tech house"
+   ],
+   "moods": [
+    "dark",
+    "hypnotic"
+   ],
+   "vibe_tags": [
+    "club",
+    "after-hours"
+   ],
+   "energy": 0.82,
+   "valence": 0.4,
+   "danceability": 0.86,
+   "acousticness": 0.02,
+   "instrumentalness": 0.6,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "rolling bass",
+    "four-on-the-floor kick",
+    "vocal sample",
+    "hi-hats"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Dark rolling groove with a looping vocal; long and DJ-friendly.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib005",
+  "title": "Piece of Your Heart",
+  "channel": "MEDUZA ft. Goodboys",
+  "style": "house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "Piece of Your Heart",
+   "artist": "MEDUZA ft. Goodboys",
+   "genres": [
+    "house",
+    "progressive house"
+   ],
+   "moods": [
+    "dreamy",
+    "warm"
+   ],
+   "vibe_tags": [
+    "sunset",
+    "road trip"
+   ],
+   "energy": 0.7,
+   "valence": 0.52,
+   "danceability": 0.75,
+   "acousticness": 0.05,
+   "instrumentalness": 0.3,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "deep bass",
+    "soft kick",
+    "filtered vocal",
+    "pad"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Sparse, warm progressive house; the filtered vocal does the emotional work.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib006",
+  "title": "Lose Control",
+  "channel": "MEDUZA, Becky Hill & Goodboys",
+  "style": "house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "Lose Control",
+   "artist": "MEDUZA, Becky Hill & Goodboys",
+   "genres": [
+    "house",
+    "dance pop"
+   ],
+   "moods": [
+    "longing",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "sunset",
+    "drive"
+   ],
+   "energy": 0.72,
+   "valence": 0.45,
+   "danceability": 0.72,
+   "acousticness": 0.05,
+   "instrumentalness": 0.05,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "deep bass",
+    "piano chords",
+    "big female vocal",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Same MEDUZA groove with a full pop topline: house for radio.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib007",
+  "title": "Ferrari",
+  "channel": "James Hype & Miggy Dela Rosa",
+  "style": "house",
+  "year": 2022,
+  "thumbnail": "",
+  "spec": {
+   "title": "Ferrari",
+   "artist": "James Hype & Miggy Dela Rosa",
+   "genres": [
+    "tech house"
+   ],
+   "moods": [
+    "swaggering",
+    "dark"
+   ],
+   "vibe_tags": [
+    "club",
+    "gym"
+   ],
+   "energy": 0.85,
+   "valence": 0.45,
+   "danceability": 0.86,
+   "acousticness": 0.03,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 125,
+   "key": "",
+   "instruments": [
+    "distorted bass",
+    "kick",
+    "male vocal hook",
+    "hi-hats"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Grimy bass and a swaggering vocal; tech house with a pop chorus.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib008",
+  "title": "Rhyme Dust",
+  "channel": "MK & Dom Dolla",
+  "style": "house",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Rhyme Dust",
+   "artist": "MK & Dom Dolla",
+   "genres": [
+    "tech house"
+   ],
+   "moods": [
+    "gritty",
+    "bouncy"
+   ],
+   "vibe_tags": [
+    "club",
+    "festival"
+   ],
+   "energy": 0.86,
+   "valence": 0.5,
+   "danceability": 0.88,
+   "acousticness": 0.02,
+   "instrumentalness": 0.5,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "acid bass",
+    "kick",
+    "rap sample",
+    "clap"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Old-school rap sample over squelchy bass: fast, peak-time tech house.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib009",
+  "title": "Saving Up",
+  "channel": "Dom Dolla",
+  "style": "house",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Saving Up",
+   "artist": "Dom Dolla",
+   "genres": [
+    "tech house",
+    "house"
+   ],
+   "moods": [
+    "groovy",
+    "confident"
+   ],
+   "vibe_tags": [
+    "club",
+    "pregame"
+   ],
+   "energy": 0.82,
+   "valence": 0.62,
+   "danceability": 0.88,
+   "acousticness": 0.03,
+   "instrumentalness": 0.3,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "funky bass",
+    "kick",
+    "vocal hook",
+    "organ stab"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Funky bass with a sing-along hook; the sweet spot between club and radio.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib010",
+  "title": "San Frandisco",
+  "channel": "Dom Dolla",
+  "style": "house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "San Frandisco",
+   "artist": "Dom Dolla",
+   "genres": [
+    "tech house"
+   ],
+   "moods": [
+    "groovy",
+    "playful"
+   ],
+   "vibe_tags": [
+    "club"
+   ],
+   "energy": 0.8,
+   "valence": 0.6,
+   "danceability": 0.88,
+   "acousticness": 0.02,
+   "instrumentalness": 0.6,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "bouncy bass",
+    "kick",
+    "vocal sample",
+    "percussion"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Bouncy, rubbery bass and a repeated vocal: pure groove, no big drop.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib011",
+  "title": "Miracle Maker",
+  "channel": "Dom Dolla & Clementine Douglas",
+  "style": "house",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Miracle Maker",
+   "artist": "Dom Dolla & Clementine Douglas",
+   "genres": [
+    "house",
+    "progressive house"
+   ],
+   "moods": [
+    "uplifting",
+    "yearning"
+   ],
+   "vibe_tags": [
+    "sunset",
+    "festival"
+   ],
+   "energy": 0.78,
+   "valence": 0.55,
+   "danceability": 0.76,
+   "acousticness": 0.04,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "synth lead",
+    "kick",
+    "female vocal",
+    "pad"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A soaring vocal over a driving groove: more emotional than his club tools.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib012",
+  "title": "Marea (we've lost dancing)",
+  "channel": "Fred again.. & The Blessed Madonna",
+  "style": "house",
+  "year": 2021,
+  "thumbnail": "",
+  "spec": {
+   "title": "Marea (we've lost dancing)",
+   "artist": "Fred again.. & The Blessed Madonna",
+   "genres": [
+    "house",
+    "uk garage"
+   ],
+   "moods": [
+    "euphoric",
+    "bittersweet"
+   ],
+   "vibe_tags": [
+    "late night",
+    "dance"
+   ],
+   "energy": 0.75,
+   "valence": 0.55,
+   "danceability": 0.74,
+   "acousticness": 0.08,
+   "instrumentalness": 0.35,
+   "tempo_bpm": 123,
+   "key": "",
+   "instruments": [
+    "spoken sample",
+    "piano",
+    "kick",
+    "chopped vocal"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A spoken lockdown sample looped into a rave: joy with a lump in the throat.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib013",
+  "title": "Turn On The Lights again..",
+  "channel": "Fred again.., Swedish House Mafia & Future",
+  "style": "house",
+  "year": 2022,
+  "thumbnail": "",
+  "spec": {
+   "title": "Turn On The Lights again..",
+   "artist": "Fred again.., Swedish House Mafia & Future",
+   "genres": [
+    "house"
+   ],
+   "moods": [
+    "euphoric",
+    "raw"
+   ],
+   "vibe_tags": [
+    "festival"
+   ],
+   "energy": 0.82,
+   "valence": 0.55,
+   "danceability": 0.72,
+   "acousticness": 0.05,
+   "instrumentalness": 0.3,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "pitched vocal",
+    "kick",
+    "synth stab",
+    "sub bass"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A rap vocal pitched into a festival chant over hard house drums.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib014",
+  "title": "Ocean Drive",
+  "channel": "Duke Dumont",
+  "style": "house",
+  "year": 2015,
+  "thumbnail": "",
+  "spec": {
+   "title": "Ocean Drive",
+   "artist": "Duke Dumont",
+   "genres": [
+    "deep house",
+    "dance pop"
+   ],
+   "moods": [
+    "nostalgic",
+    "cool"
+   ],
+   "vibe_tags": [
+    "night drive",
+    "summer"
+   ],
+   "energy": 0.68,
+   "valence": 0.55,
+   "danceability": 0.78,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 114,
+   "key": "",
+   "instruments": [
+    "80s synth",
+    "kick",
+    "male vocal",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Slow for house; an 80s synth-pop song built on a house beat.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib015",
+  "title": "Need U (100%)",
+  "channel": "Duke Dumont ft. A*M*E",
+  "style": "house",
+  "year": 2013,
+  "thumbnail": "",
+  "spec": {
+   "title": "Need U (100%)",
+   "artist": "Duke Dumont ft. A*M*E",
+   "genres": [
+    "house",
+    "deep house"
+   ],
+   "moods": [
+    "joyful",
+    "driving"
+   ],
+   "vibe_tags": [
+    "club",
+    "pregame"
+   ],
+   "energy": 0.85,
+   "valence": 0.7,
+   "danceability": 0.8,
+   "acousticness": 0.02,
+   "instrumentalness": 0.05,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "organ bass",
+    "kick",
+    "female vocal",
+    "clap"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A 90s-style organ bass and a big vocal: classic house rebuilt for the 2010s.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib016",
+  "title": "You Don't Know Me",
+  "channel": "Jax Jones ft. RAYE",
+  "style": "house",
+  "year": 2016,
+  "thumbnail": "",
+  "spec": {
+   "title": "You Don't Know Me",
+   "artist": "Jax Jones ft. RAYE",
+   "genres": [
+    "house",
+    "deep house"
+   ],
+   "moods": [
+    "sassy",
+    "groovy"
+   ],
+   "vibe_tags": [
+    "party",
+    "pregame"
+   ],
+   "energy": 0.8,
+   "valence": 0.7,
+   "danceability": 0.86,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "sampled bassline",
+    "kick",
+    "female vocal",
+    "clap"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Borrowed bassline plus a sassy vocal: dancefloor pop with real house bones.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib017",
+  "title": "Gecko (Overdrive)",
+  "channel": "Oliver Heldens & Becky Hill",
+  "style": "house",
+  "year": 2015,
+  "thumbnail": "",
+  "spec": {
+   "title": "Gecko (Overdrive)",
+   "artist": "Oliver Heldens & Becky Hill",
+   "genres": [
+    "future house",
+    "house"
+   ],
+   "moods": [
+    "bouncy",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "party",
+    "festival"
+   ],
+   "energy": 0.86,
+   "valence": 0.7,
+   "danceability": 0.78,
+   "acousticness": 0.02,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "rubber bass",
+    "kick",
+    "female vocal",
+    "pluck"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "The rubbery \"future house\" bass that defined 2015 under a pop vocal.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib018",
+  "title": "Hypnotized",
+  "channel": "Purple Disco Machine & Sophie and the Giants",
+  "style": "house",
+  "year": 2020,
+  "thumbnail": "",
+  "spec": {
+   "title": "Hypnotized",
+   "artist": "Purple Disco Machine & Sophie and the Giants",
+   "genres": [
+    "nu disco",
+    "house"
+   ],
+   "moods": [
+    "dreamy",
+    "romantic"
+   ],
+   "vibe_tags": [
+    "summer",
+    "sunset"
+   ],
+   "energy": 0.72,
+   "valence": 0.65,
+   "danceability": 0.8,
+   "acousticness": 0.05,
+   "instrumentalness": 0.05,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "disco bass",
+    "strings",
+    "female vocal",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Disco strings and slap-style bass at a relaxed 120: glitter without rush.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib019",
+  "title": "Body Funk",
+  "channel": "Purple Disco Machine",
+  "style": "house",
+  "year": 2018,
+  "thumbnail": "",
+  "spec": {
+   "title": "Body Funk",
+   "artist": "Purple Disco Machine",
+   "genres": [
+    "nu disco",
+    "funky house"
+   ],
+   "moods": [
+    "funky",
+    "joyful"
+   ],
+   "vibe_tags": [
+    "party",
+    "roller disco"
+   ],
+   "energy": 0.8,
+   "valence": 0.82,
+   "danceability": 0.88,
+   "acousticness": 0.05,
+   "instrumentalness": 0.7,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "funk guitar",
+    "disco bass",
+    "kick",
+    "vocal chop"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Chopped funk guitar and bass: a 70s disco record re-cut for the club.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib020",
+  "title": "Baianá",
+  "channel": "Bakermat",
+  "style": "house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "Baianá",
+   "artist": "Bakermat",
+   "genres": [
+    "afro house",
+    "tech house"
+   ],
+   "moods": [
+    "tribal",
+    "joyful"
+   ],
+   "vibe_tags": [
+    "festival",
+    "summer"
+   ],
+   "energy": 0.85,
+   "valence": 0.75,
+   "danceability": 0.85,
+   "acousticness": 0.1,
+   "instrumentalness": 0.6,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "brazilian vocal sample",
+    "congas",
+    "kick",
+    "bass"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A Brazilian chant over hand drums and a house kick: warm and percussive.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib021",
+  "title": "Jerusalema",
+  "channel": "Master KG ft. Nomcebo Zikode",
+  "style": "house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "Jerusalema",
+   "artist": "Master KG ft. Nomcebo Zikode",
+   "genres": [
+    "afro house"
+   ],
+   "moods": [
+    "uplifting",
+    "spiritual"
+   ],
+   "vibe_tags": [
+    "dance",
+    "summer"
+   ],
+   "energy": 0.72,
+   "valence": 0.8,
+   "danceability": 0.85,
+   "acousticness": 0.15,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "log drum",
+    "gospel vocal",
+    "shaker",
+    "kick"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "South African gospel vocals over a light afro-house groove; joy, not aggression.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib022",
+  "title": "Mwaki",
+  "channel": "Zerb & Sofiya Nzau",
+  "style": "house",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Mwaki",
+   "artist": "Zerb & Sofiya Nzau",
+   "genres": [
+    "afro house"
+   ],
+   "moods": [
+    "hypnotic",
+    "spiritual"
+   ],
+   "vibe_tags": [
+    "sunset",
+    "festival"
+   ],
+   "energy": 0.75,
+   "valence": 0.45,
+   "danceability": 0.82,
+   "acousticness": 0.1,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "kikuyu vocal",
+    "deep bass",
+    "percussion",
+    "kick"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A Kikuyu vocal floating over deep afro-house bass: hypnotic and earthy.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib023",
+  "title": "Innerbloom",
+  "channel": "RÜFÜS DU SOL",
+  "style": "house",
+  "year": 2015,
+  "thumbnail": "",
+  "spec": {
+   "title": "Innerbloom",
+   "artist": "RÜFÜS DU SOL",
+   "genres": [
+    "deep house",
+    "melodic house"
+   ],
+   "moods": [
+    "emotional",
+    "hypnotic"
+   ],
+   "vibe_tags": [
+    "sunrise",
+    "late night"
+   ],
+   "energy": 0.55,
+   "valence": 0.3,
+   "danceability": 0.65,
+   "acousticness": 0.05,
+   "instrumentalness": 0.4,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "slow-building pad",
+    "soft kick",
+    "falsetto vocal",
+    "bass"
+   ],
+   "structure": "slow build: 9 minutes, one long rise and release",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Nine minutes that build very slowly: the classic sunrise closer.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib024",
+  "title": "I Got U",
+  "channel": "Duke Dumont & Jax Jones",
+  "style": "house",
+  "year": 2014,
+  "thumbnail": "",
+  "spec": {
+   "title": "I Got U",
+   "artist": "Duke Dumont & Jax Jones",
+   "genres": [
+    "deep house",
+    "tropical house"
+   ],
+   "moods": [
+    "warm",
+    "romantic"
+   ],
+   "vibe_tags": [
+    "beach",
+    "summer"
+   ],
+   "energy": 0.7,
+   "valence": 0.7,
+   "danceability": 0.78,
+   "acousticness": 0.1,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "steel drums",
+    "pitched vocal",
+    "kick",
+    "bass"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Steel drums and a pitched-up vocal: house dressed for the beach.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib025",
+  "title": "Hey Hey",
+  "channel": "Dennis Ferrer",
+  "style": "house",
+  "year": 2009,
+  "thumbnail": "",
+  "spec": {
+   "title": "Hey Hey",
+   "artist": "Dennis Ferrer",
+   "genres": [
+    "deep house",
+    "soulful house"
+   ],
+   "moods": [
+    "soulful",
+    "groovy"
+   ],
+   "vibe_tags": [
+    "club",
+    "after-hours"
+   ],
+   "energy": 0.72,
+   "valence": 0.65,
+   "danceability": 0.85,
+   "acousticness": 0.05,
+   "instrumentalness": 0.3,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "piano stab",
+    "soul vocal",
+    "kick",
+    "bass"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "The soulful-house blueprint: a gospel-ish vocal and a piano stab.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib026",
+  "title": "Body",
+  "channel": "Loud Luxury ft. brando",
+  "style": "house",
+  "year": 2017,
+  "thumbnail": "",
+  "spec": {
+   "title": "Body",
+   "artist": "Loud Luxury ft. brando",
+   "genres": [
+    "house",
+    "deep house"
+   ],
+   "moods": [
+    "smooth",
+    "flirty"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.75,
+   "valence": 0.55,
+   "danceability": 0.8,
+   "acousticness": 0.05,
+   "instrumentalness": 0.05,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "deep bass",
+    "male vocal",
+    "kick",
+    "pluck"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A smooth male vocal over a simple deep-house groove: radio-friendly club music.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib027",
+  "title": "Afraid To Feel",
+  "channel": "LF SYSTEM",
+  "style": "house",
+  "year": 2022,
+  "thumbnail": "",
+  "spec": {
+   "title": "Afraid To Feel",
+   "artist": "LF SYSTEM",
+   "genres": [
+    "disco house",
+    "house"
+   ],
+   "moods": [
+    "euphoric",
+    "soulful"
+   ],
+   "vibe_tags": [
+    "party",
+    "festival"
+   ],
+   "energy": 0.85,
+   "valence": 0.7,
+   "danceability": 0.75,
+   "acousticness": 0.05,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "sped-up soul sample",
+    "disco strings",
+    "kick",
+    "bass"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A sped-up 70s soul sample: old feelings at a modern club tempo.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib028",
+  "title": "Lady (Hear Me Tonight)",
+  "channel": "Modjo",
+  "style": "house",
+  "year": 2000,
+  "thumbnail": "",
+  "spec": {
+   "title": "Lady (Hear Me Tonight)",
+   "artist": "Modjo",
+   "genres": [
+    "french house",
+    "disco house"
+   ],
+   "moods": [
+    "joyful",
+    "nostalgic"
+   ],
+   "vibe_tags": [
+    "party",
+    "summer"
+   ],
+   "energy": 0.82,
+   "valence": 0.8,
+   "danceability": 0.82,
+   "acousticness": 0.05,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "looped disco guitar",
+    "filter sweep",
+    "male vocal",
+    "kick"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "A looped Chic guitar and a filter sweep: the French-house sound in one song.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib029",
+  "title": "Music Sounds Better with You",
+  "channel": "Stardust",
+  "style": "house",
+  "year": 1998,
+  "thumbnail": "",
+  "spec": {
+   "title": "Music Sounds Better with You",
+   "artist": "Stardust",
+   "genres": [
+    "french house",
+    "disco house"
+   ],
+   "moods": [
+    "euphoric",
+    "groovy"
+   ],
+   "vibe_tags": [
+    "party",
+    "summer"
+   ],
+   "energy": 0.8,
+   "valence": 0.75,
+   "danceability": 0.82,
+   "acousticness": 0.05,
+   "instrumentalness": 0.4,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "filtered disco sample",
+    "kick",
+    "vocal loop",
+    "bass"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "1990s",
+   "vocal_style": "sung",
+   "summary": "One filtered disco loop and one vocal line: repetition as pleasure.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib030",
+  "title": "Head & Heart",
+  "channel": "Joel Corry & MNEK",
+  "style": "house",
+  "year": 2020,
+  "thumbnail": "",
+  "spec": {
+   "title": "Head & Heart",
+   "artist": "Joel Corry & MNEK",
+   "genres": [
+    "house",
+    "dance pop"
+   ],
+   "moods": [
+    "euphoric",
+    "romantic"
+   ],
+   "vibe_tags": [
+    "party",
+    "summer"
+   ],
+   "energy": 0.85,
+   "valence": 0.75,
+   "danceability": 0.75,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 123,
+   "key": "",
+   "instruments": [
+    "piano chords",
+    "male vocal",
+    "kick",
+    "organ bass"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Piano-house chords and a soulful vocal: feel-good, made for the charts.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib031",
+  "title": "Where You Are",
+  "channel": "John Summit & Hayla",
+  "style": "electronic house",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Where You Are",
+   "artist": "John Summit & Hayla",
+   "genres": [
+    "progressive house",
+    "melodic house"
+   ],
+   "moods": [
+    "yearning",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "festival",
+    "sunset"
+   ],
+   "energy": 0.8,
+   "valence": 0.4,
+   "danceability": 0.65,
+   "acousticness": 0.03,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "supersaw lead",
+    "female vocal",
+    "kick",
+    "arp"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Melancholy vocal over a big progressive build: sad and euphoric at once.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib032",
+  "title": "Strobe",
+  "channel": "deadmau5",
+  "style": "electronic house",
+  "year": 2009,
+  "thumbnail": "https://i.ytimg.com/vi/tKi9Z-f6qX4/mqdefault.jpg",
+  "spec": {
+   "title": "Strobe",
+   "artist": "deadmau5",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "hypnotic",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "night drive",
+    "focus"
+   ],
+   "energy": 0.6,
+   "valence": 0.35,
+   "danceability": 0.6,
+   "acousticness": 0,
+   "instrumentalness": 0.95,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "arpeggio",
+    "pad",
+    "kick",
+    "synth lead"
+   ],
+   "structure": "slow build: 10 minutes, long intro, one big release",
+   "era": "2000s",
+   "vocal_style": "none",
+   "summary": "Ten minutes of slow-blooming arpeggios: patience as the payoff.",
+   "youtube_id": "tKi9Z-f6qX4",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib033",
+  "title": "Opus",
+  "channel": "Eric Prydz",
+  "style": "electronic house",
+  "year": 2015,
+  "thumbnail": "https://i.ytimg.com/vi/iRA82xLsb_w/mqdefault.jpg",
+  "spec": {
+   "title": "Opus",
+   "artist": "Eric Prydz",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "epic",
+    "hypnotic"
+   ],
+   "vibe_tags": [
+    "festival",
+    "sunrise"
+   ],
+   "energy": 0.8,
+   "valence": 0.35,
+   "danceability": 0.6,
+   "acousticness": 0,
+   "instrumentalness": 0.98,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "repeating arpeggio",
+    "pad",
+    "kick",
+    "sub bass"
+   ],
+   "structure": "slow build: one arpeggio grows for 9 minutes",
+   "era": "2010s",
+   "vocal_style": "none",
+   "summary": "One arpeggio that keeps adding layers for nine minutes, then explodes.",
+   "youtube_id": "iRA82xLsb_w",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib034",
+  "title": "Pjanoo",
+  "channel": "Eric Prydz",
+  "style": "electronic house",
+  "year": 2008,
+  "thumbnail": "",
+  "spec": {
+   "title": "Pjanoo",
+   "artist": "Eric Prydz",
+   "genres": [
+    "progressive house",
+    "piano house"
+   ],
+   "moods": [
+    "euphoric",
+    "happy"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.85,
+   "valence": 0.75,
+   "danceability": 0.7,
+   "acousticness": 0.03,
+   "instrumentalness": 0.95,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "piano riff",
+    "kick",
+    "bass",
+    "clap"
+   ],
+   "structure": "club: long intro → groove → break → drop → outro",
+   "era": "2000s",
+   "vocal_style": "none",
+   "summary": "One bright piano riff carrying an instrumental: proof a hook needs no words.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib035",
+  "title": "Animals",
+  "channel": "Martin Garrix",
+  "style": "electronic house",
+  "year": 2013,
+  "thumbnail": "https://i.ytimg.com/vi/gCYcHz2k5x0/mqdefault.jpg",
+  "spec": {
+   "title": "Animals",
+   "artist": "Martin Garrix",
+   "genres": [
+    "big room",
+    "electro house"
+   ],
+   "moods": [
+    "aggressive",
+    "hype"
+   ],
+   "vibe_tags": [
+    "festival",
+    "gym"
+   ],
+   "energy": 0.95,
+   "valence": 0.35,
+   "danceability": 0.65,
+   "acousticness": 0,
+   "instrumentalness": 0.95,
+   "tempo_bpm": 128,
+   "key": "11A",
+   "instruments": [
+    "detuned lead",
+    "hard kick",
+    "riser",
+    "snare roll"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2010s",
+   "vocal_style": "none",
+   "summary": "The big-room formula: snare-roll build, silence, then a blunt synth drop.",
+   "youtube_id": "gCYcHz2k5x0",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib036",
+  "title": "Titanium",
+  "channel": "David Guetta ft. Sia",
+  "style": "electronic house",
+  "year": 2011,
+  "thumbnail": "https://i.ytimg.com/vi/JRfuAukYTKg/mqdefault.jpg",
+  "spec": {
+   "title": "Titanium",
+   "artist": "David Guetta ft. Sia",
+   "genres": [
+    "electro house",
+    "dance pop"
+   ],
+   "moods": [
+    "defiant",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "workout",
+    "festival"
+   ],
+   "energy": 0.8,
+   "valence": 0.3,
+   "danceability": 0.6,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 126,
+   "key": "5B",
+   "instruments": [
+    "guitar intro",
+    "big female vocal",
+    "supersaw",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A ballad vocal over an EDM build: the pop-EDM crossover template.",
+   "youtube_id": "JRfuAukYTKg",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib037",
+  "title": "Wake Me Up",
+  "channel": "Avicii",
+  "style": "electronic house",
+  "year": 2013,
+  "thumbnail": "https://i.ytimg.com/vi/IcrbM1l_BoI/mqdefault.jpg",
+  "spec": {
+   "title": "Wake Me Up",
+   "artist": "Avicii",
+   "genres": [
+    "progressive house",
+    "folk"
+   ],
+   "moods": [
+    "hopeful",
+    "anthemic"
+   ],
+   "vibe_tags": [
+    "road trip",
+    "festival"
+   ],
+   "energy": 0.78,
+   "valence": 0.6,
+   "danceability": 0.55,
+   "acousticness": 0.1,
+   "instrumentalness": 0,
+   "tempo_bpm": 124,
+   "key": "10A",
+   "instruments": [
+    "acoustic guitar",
+    "male vocal",
+    "piano",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Folk guitar verses into a house drop: two genres stitched together.",
+   "youtube_id": "IcrbM1l_BoI",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib038",
+  "title": "Levels",
+  "channel": "Avicii",
+  "style": "electronic house",
+  "year": 2011,
+  "thumbnail": "https://i.ytimg.com/vi/_ovdm2yX4MA/mqdefault.jpg",
+  "spec": {
+   "title": "Levels",
+   "artist": "Avicii",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "euphoric",
+    "uplifting"
+   ],
+   "vibe_tags": [
+    "festival",
+    "party"
+   ],
+   "energy": 0.9,
+   "valence": 0.6,
+   "danceability": 0.6,
+   "acousticness": 0.02,
+   "instrumentalness": 0.7,
+   "tempo_bpm": 126,
+   "key": "12A",
+   "instruments": [
+    "synth lead",
+    "vocal sample",
+    "kick",
+    "pad"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A gospel sample and one huge major-sounding lead: pure lift.",
+   "youtube_id": "_ovdm2yX4MA",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib039",
+  "title": "The Nights",
+  "channel": "Avicii",
+  "style": "electronic house",
+  "year": 2014,
+  "thumbnail": "https://i.ytimg.com/vi/UtF6Jej8yb4/mqdefault.jpg",
+  "spec": {
+   "title": "The Nights",
+   "artist": "Avicii",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "carefree",
+    "anthemic"
+   ],
+   "vibe_tags": [
+    "road trip"
+   ],
+   "energy": 0.85,
+   "valence": 0.65,
+   "danceability": 0.55,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "folk vocal",
+    "synth lead",
+    "kick",
+    "piano"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A folk sing-along that turns into a festival drop.",
+   "youtube_id": "UtF6Jej8yb4",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib040",
+  "title": "Clarity",
+  "channel": "Zedd ft. Foxes",
+  "style": "electronic house",
+  "year": 2012,
+  "thumbnail": "https://i.ytimg.com/vi/IxxstCcJlsc/mqdefault.jpg",
+  "spec": {
+   "title": "Clarity",
+   "artist": "Zedd ft. Foxes",
+   "genres": [
+    "electro house",
+    "progressive house"
+   ],
+   "moods": [
+    "emotional",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "festival"
+   ],
+   "energy": 0.78,
+   "valence": 0.25,
+   "danceability": 0.55,
+   "acousticness": 0.03,
+   "instrumentalness": 0,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "piano",
+    "female vocal",
+    "supersaw",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Big emotional vocal, then a bright electro drop: heartbreak you can dance to.",
+   "youtube_id": "IxxstCcJlsc",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib041",
+  "title": "Don't You Worry Child",
+  "channel": "Swedish House Mafia ft. John Martin",
+  "style": "electronic house",
+  "year": 2012,
+  "thumbnail": "https://i.ytimg.com/vi/1y6smkh6c-0/mqdefault.jpg",
+  "spec": {
+   "title": "Don't You Worry Child",
+   "artist": "Swedish House Mafia ft. John Martin",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "nostalgic",
+    "anthemic"
+   ],
+   "vibe_tags": [
+    "festival"
+   ],
+   "energy": 0.8,
+   "valence": 0.45,
+   "danceability": 0.55,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 129,
+   "key": "",
+   "instruments": [
+    "piano",
+    "male vocal",
+    "supersaw",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A childhood-memory lyric over stadium synths: built for crowd sing-alongs.",
+   "youtube_id": "1y6smkh6c-0",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib042",
+  "title": "Greyhound",
+  "channel": "Swedish House Mafia",
+  "style": "electronic house",
+  "year": 2012,
+  "thumbnail": "",
+  "spec": {
+   "title": "Greyhound",
+   "artist": "Swedish House Mafia",
+   "genres": [
+    "progressive house",
+    "big room"
+   ],
+   "moods": [
+    "epic",
+    "intense"
+   ],
+   "vibe_tags": [
+    "festival",
+    "gym"
+   ],
+   "energy": 0.92,
+   "valence": 0.35,
+   "danceability": 0.55,
+   "acousticness": 0,
+   "instrumentalness": 0.9,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "detuned saw lead",
+    "kick",
+    "riser",
+    "sub bass"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2010s",
+   "vocal_style": "none",
+   "summary": "A menacing riff and long builds: festival muscle with no vocal.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib043",
+  "title": "Moth To A Flame",
+  "channel": "Swedish House Mafia & The Weeknd",
+  "style": "electronic house",
+  "year": 2021,
+  "thumbnail": "",
+  "spec": {
+   "title": "Moth To A Flame",
+   "artist": "Swedish House Mafia & The Weeknd",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "dark",
+    "seductive"
+   ],
+   "vibe_tags": [
+    "night drive"
+   ],
+   "energy": 0.6,
+   "valence": 0.25,
+   "danceability": 0.62,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "dark synth",
+    "male vocal",
+    "kick",
+    "pad"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Dark R&B vocal over slow, brooding progressive house.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib044",
+  "title": "On My Knees",
+  "channel": "RÜFÜS DU SOL",
+  "style": "electronic house",
+  "year": 2021,
+  "thumbnail": "",
+  "spec": {
+   "title": "On My Knees",
+   "artist": "RÜFÜS DU SOL",
+   "genres": [
+    "melodic house",
+    "melodic techno"
+   ],
+   "moods": [
+    "dark",
+    "tense"
+   ],
+   "vibe_tags": [
+    "late night",
+    "club"
+   ],
+   "energy": 0.7,
+   "valence": 0.2,
+   "danceability": 0.6,
+   "acousticness": 0.02,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "dark bass",
+    "male vocal",
+    "kick",
+    "synth stab"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Their darkest track: tense, minor and driving, closer to techno.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib045",
+  "title": "Alive",
+  "channel": "RÜFÜS DU SOL",
+  "style": "electronic house",
+  "year": 2021,
+  "thumbnail": "",
+  "spec": {
+   "title": "Alive",
+   "artist": "RÜFÜS DU SOL",
+   "genres": [
+    "melodic house"
+   ],
+   "moods": [
+    "emotional",
+    "hopeful"
+   ],
+   "vibe_tags": [
+    "sunrise",
+    "festival"
+   ],
+   "energy": 0.75,
+   "valence": 0.35,
+   "danceability": 0.6,
+   "acousticness": 0.03,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "wide pad",
+    "male vocal",
+    "kick",
+    "arp"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Wide pads and a hopeful vocal: emotional melodic house.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib046",
+  "title": "Escape",
+  "channel": "Kx5, deadmau5 & Kaskade ft. Hayla",
+  "style": "electronic house",
+  "year": 2022,
+  "thumbnail": "",
+  "spec": {
+   "title": "Escape",
+   "artist": "Kx5, deadmau5 & Kaskade ft. Hayla",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "yearning",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "night drive",
+    "festival"
+   ],
+   "energy": 0.78,
+   "valence": 0.4,
+   "danceability": 0.6,
+   "acousticness": 0.02,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 126,
+   "key": "",
+   "instruments": [
+    "plucked arp",
+    "female vocal",
+    "kick",
+    "pad"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Two progressive veterans and a big vocal: classic 2010s progressive, updated.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib047",
+  "title": "Atmosphere",
+  "channel": "Kaskade",
+  "style": "electronic house",
+  "year": 2013,
+  "thumbnail": "",
+  "spec": {
+   "title": "Atmosphere",
+   "artist": "Kaskade",
+   "genres": [
+    "progressive house"
+   ],
+   "moods": [
+    "dreamy",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "sunset"
+   ],
+   "energy": 0.75,
+   "valence": 0.5,
+   "danceability": 0.6,
+   "acousticness": 0.03,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "airy pad",
+    "male vocal",
+    "kick",
+    "pluck"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Airy and bright: progressive house as a mood rather than a punch.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib048",
+  "title": "Ghosts 'n' Stuff",
+  "channel": "deadmau5 ft. Rob Swire",
+  "style": "electronic house",
+  "year": 2008,
+  "thumbnail": "",
+  "spec": {
+   "title": "Ghosts 'n' Stuff",
+   "artist": "deadmau5 ft. Rob Swire",
+   "genres": [
+    "electro house",
+    "progressive house"
+   ],
+   "moods": [
+    "dark",
+    "energetic"
+   ],
+   "vibe_tags": [
+    "night drive",
+    "club"
+   ],
+   "energy": 0.9,
+   "valence": 0.45,
+   "danceability": 0.65,
+   "acousticness": 0,
+   "instrumentalness": 0.3,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "distorted bass",
+    "male vocal",
+    "kick",
+    "synth stab"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "Gritty electro bass with a rock vocal: the 2008 electro-house sound.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib049",
+  "title": "Tsunami",
+  "channel": "DVBBS & Borgeous",
+  "style": "electronic house",
+  "year": 2013,
+  "thumbnail": "",
+  "spec": {
+   "title": "Tsunami",
+   "artist": "DVBBS & Borgeous",
+   "genres": [
+    "big room",
+    "electro house"
+   ],
+   "moods": [
+    "hype",
+    "aggressive"
+   ],
+   "vibe_tags": [
+    "festival",
+    "gym"
+   ],
+   "energy": 0.95,
+   "valence": 0.45,
+   "danceability": 0.6,
+   "acousticness": 0,
+   "instrumentalness": 0.9,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "big room lead",
+    "kick",
+    "snare roll",
+    "vocal shout"
+   ],
+   "structure": "festival: build → drop → break → build → drop",
+   "era": "2010s",
+   "vocal_style": "none",
+   "summary": "A one-note big-room drop after a long snare roll: pure hype.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib050",
+  "title": "The Business",
+  "channel": "Tiësto",
+  "style": "electronic house",
+  "year": 2020,
+  "thumbnail": "",
+  "spec": {
+   "title": "The Business",
+   "artist": "Tiësto",
+   "genres": [
+    "house",
+    "dance pop"
+   ],
+   "moods": [
+    "playful",
+    "confident"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.8,
+   "valence": 0.45,
+   "danceability": 0.8,
+   "acousticness": 0.05,
+   "instrumentalness": 0.05,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "pluck bass",
+    "male vocal",
+    "kick",
+    "vocal chop"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A slower, bouncy pop-house groove from a trance legend.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib051",
+  "title": "Latch",
+  "channel": "Disclosure ft. Sam Smith",
+  "style": "electronic house",
+  "year": 2012,
+  "thumbnail": "",
+  "spec": {
+   "title": "Latch",
+   "artist": "Disclosure ft. Sam Smith",
+   "genres": [
+    "uk garage",
+    "deep house"
+   ],
+   "moods": [
+    "romantic",
+    "intense"
+   ],
+   "vibe_tags": [
+    "club"
+   ],
+   "energy": 0.75,
+   "valence": 0.55,
+   "danceability": 0.7,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "shuffled drums",
+    "male falsetto",
+    "synth bass",
+    "chords"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Swung garage drums and a soaring falsetto: R&B feeling, club rhythm.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib052",
+  "title": "White Noise",
+  "channel": "Disclosure ft. AlunaGeorge",
+  "style": "electronic house",
+  "year": 2013,
+  "thumbnail": "",
+  "spec": {
+   "title": "White Noise",
+   "artist": "Disclosure ft. AlunaGeorge",
+   "genres": [
+    "uk garage",
+    "house"
+   ],
+   "moods": [
+    "bouncy",
+    "cheeky"
+   ],
+   "vibe_tags": [
+    "club",
+    "party"
+   ],
+   "energy": 0.85,
+   "valence": 0.7,
+   "danceability": 0.82,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "wobbly bass",
+    "female vocal",
+    "kick",
+    "clap"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Wobbly bass and a bratty vocal: playful UK house-garage.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib053",
+  "title": "Roses (Imanbek Remix)",
+  "channel": "SAINt JHN",
+  "style": "electronic house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "Roses (Imanbek Remix)",
+   "artist": "SAINt JHN",
+   "genres": [
+    "slap house",
+    "house"
+   ],
+   "moods": [
+    "dark",
+    "bouncy"
+   ],
+   "vibe_tags": [
+    "party",
+    "gym"
+   ],
+   "energy": 0.72,
+   "valence": 0.6,
+   "danceability": 0.8,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "slap bass",
+    "pitched vocal",
+    "kick",
+    "pluck"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "The remix that started \"slap house\": a rap vocal over a bouncing low-end.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib054",
+  "title": "Breaking Me",
+  "channel": "Topic & A7S",
+  "style": "electronic house",
+  "year": 2019,
+  "thumbnail": "",
+  "spec": {
+   "title": "Breaking Me",
+   "artist": "Topic & A7S",
+   "genres": [
+    "slap house",
+    "dance pop"
+   ],
+   "moods": [
+    "bittersweet",
+    "warm"
+   ],
+   "vibe_tags": [
+    "drive",
+    "summer"
+   ],
+   "energy": 0.68,
+   "valence": 0.55,
+   "danceability": 0.78,
+   "acousticness": 0.1,
+   "instrumentalness": 0,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "plucked guitar",
+    "male vocal",
+    "deep bass",
+    "kick"
+   ],
+   "structure": "vocal dance: verse → build → drop → verse → build → drop",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A soft heartbreak vocal on a slap-house groove: easy-listening dance.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib055",
+  "title": "Shooting Stars",
+  "channel": "Bag Raiders",
+  "style": "electronic house",
+  "year": 2008,
+  "thumbnail": "",
+  "spec": {
+   "title": "Shooting Stars",
+   "artist": "Bag Raiders",
+   "genres": [
+    "nu disco",
+    "electro house"
+   ],
+   "moods": [
+    "euphoric",
+    "nostalgic"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.8,
+   "valence": 0.6,
+   "danceability": 0.7,
+   "acousticness": 0.05,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "synth bass",
+    "male vocal",
+    "kick",
+    "arp"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "Nu-disco synths and a wistful chorus; later a meme, always a dancefloor hit.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib056",
+  "title": "Blinding Lights",
+  "channel": "The Weeknd",
+  "style": "pop",
+  "year": 2019,
+  "thumbnail": "https://i.ytimg.com/vi/4NRXx6U8ABQ/mqdefault.jpg",
+  "spec": {
+   "title": "Blinding Lights",
+   "artist": "The Weeknd",
+   "genres": [
+    "synthpop",
+    "pop"
+   ],
+   "moods": [
+    "euphoric",
+    "urgent"
+   ],
+   "vibe_tags": [
+    "night drive",
+    "workout"
+   ],
+   "energy": 0.8,
+   "valence": 0.33,
+   "danceability": 0.51,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 171,
+   "key": "4A",
+   "instruments": [
+    "80s synth lead",
+    "linn drums",
+    "male vocal",
+    "synth bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A sad lyric over a racing 80s beat: urgency made catchy.",
+   "youtube_id": "4NRXx6U8ABQ",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib057",
+  "title": "Levitating",
+  "channel": "Dua Lipa",
+  "style": "pop",
+  "year": 2020,
+  "thumbnail": "https://i.ytimg.com/vi/TUVcZfQe-Kw/mqdefault.jpg",
+  "spec": {
+   "title": "Levitating",
+   "artist": "Dua Lipa",
+   "genres": [
+    "dance pop",
+    "nu disco"
+   ],
+   "moods": [
+    "playful",
+    "flirty"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.82,
+   "valence": 0.91,
+   "danceability": 0.7,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 103,
+   "key": "10A",
+   "instruments": [
+    "disco bass",
+    "female vocal",
+    "synth",
+    "claps"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Disco bass and a bright chorus: retro fun at a mid tempo.",
+   "youtube_id": "TUVcZfQe-Kw",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib058",
+  "title": "Don't Start Now",
+  "channel": "Dua Lipa",
+  "style": "pop",
+  "year": 2019,
+  "thumbnail": "https://i.ytimg.com/vi/oygrmJFKYZY/mqdefault.jpg",
+  "spec": {
+   "title": "Don't Start Now",
+   "artist": "Dua Lipa",
+   "genres": [
+    "dance pop",
+    "nu disco"
+   ],
+   "moods": [
+    "confident",
+    "groovy"
+   ],
+   "vibe_tags": [
+    "party",
+    "pregame"
+   ],
+   "energy": 0.79,
+   "valence": 0.68,
+   "danceability": 0.79,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 124,
+   "key": "10A",
+   "instruments": [
+    "octave disco bass",
+    "female vocal",
+    "strings",
+    "kick"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A pop song at house tempo with a disco bass: the bridge from pop to club.",
+   "youtube_id": "oygrmJFKYZY",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib059",
+  "title": "Physical",
+  "channel": "Dua Lipa",
+  "style": "pop",
+  "year": 2020,
+  "thumbnail": "https://i.ytimg.com/vi/9HDEHj2yzew/mqdefault.jpg",
+  "spec": {
+   "title": "Physical",
+   "artist": "Dua Lipa",
+   "genres": [
+    "synthpop",
+    "dance pop"
+   ],
+   "moods": [
+    "intense",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "workout"
+   ],
+   "energy": 0.84,
+   "valence": 0.75,
+   "danceability": 0.65,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 147,
+   "key": "",
+   "instruments": [
+    "80s synth",
+    "female vocal",
+    "driving drums",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A breathless 80s aerobics energy: fast, loud, upbeat.",
+   "youtube_id": "9HDEHj2yzew",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib060",
+  "title": "Dance The Night",
+  "channel": "Dua Lipa",
+  "style": "pop",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Dance The Night",
+   "artist": "Dua Lipa",
+   "genres": [
+    "disco",
+    "dance pop"
+   ],
+   "moods": [
+    "glamorous",
+    "joyful"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.85,
+   "valence": 0.78,
+   "danceability": 0.67,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 110,
+   "key": "",
+   "instruments": [
+    "disco strings",
+    "female vocal",
+    "bass",
+    "hi-hats"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Full-on disco revival: strings, glitter and a big chorus.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib061",
+  "title": "Houdini",
+  "channel": "Dua Lipa",
+  "style": "pop",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Houdini",
+   "artist": "Dua Lipa",
+   "genres": [
+    "dance pop",
+    "house"
+   ],
+   "moods": [
+    "flirty",
+    "hypnotic"
+   ],
+   "vibe_tags": [
+    "party",
+    "club"
+   ],
+   "energy": 0.8,
+   "valence": 0.65,
+   "danceability": 0.78,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 117,
+   "key": "",
+   "instruments": [
+    "filtered synth",
+    "female vocal",
+    "kick",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Psychedelic-disco pop with a near-house beat.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib062",
+  "title": "Shape of You",
+  "channel": "Ed Sheeran",
+  "style": "pop",
+  "year": 2017,
+  "thumbnail": "https://i.ytimg.com/vi/JGwWNGJdvx8/mqdefault.jpg",
+  "spec": {
+   "title": "Shape of You",
+   "artist": "Ed Sheeran",
+   "genres": [
+    "pop",
+    "dance pop"
+   ],
+   "moods": [
+    "flirty",
+    "playful"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.65,
+   "valence": 0.93,
+   "danceability": 0.83,
+   "acousticness": 0.58,
+   "instrumentalness": 0,
+   "tempo_bpm": 96,
+   "key": "12A",
+   "instruments": [
+    "marimba loop",
+    "male vocal",
+    "finger snaps",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A marimba loop and tropical rhythm: very danceable, still acoustic.",
+   "youtube_id": "JGwWNGJdvx8",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib063",
+  "title": "Bad Habits",
+  "channel": "Ed Sheeran",
+  "style": "pop",
+  "year": 2021,
+  "thumbnail": "https://i.ytimg.com/vi/orJSJGHjBLI/mqdefault.jpg",
+  "spec": {
+   "title": "Bad Habits",
+   "artist": "Ed Sheeran",
+   "genres": [
+    "dance pop",
+    "synthpop"
+   ],
+   "moods": [
+    "dark",
+    "driving"
+   ],
+   "vibe_tags": [
+    "night out"
+   ],
+   "energy": 0.89,
+   "valence": 0.59,
+   "danceability": 0.81,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 126,
+   "key": "10A",
+   "instruments": [
+    "synth bass",
+    "male vocal",
+    "four-on-the-floor kick",
+    "pad"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A pop song on a house kick at 126: crosses straight into club sets.",
+   "youtube_id": "orJSJGHjBLI",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib064",
+  "title": "bad guy",
+  "channel": "Billie Eilish",
+  "style": "pop",
+  "year": 2019,
+  "thumbnail": "https://i.ytimg.com/vi/DyDfgMOUjCI/mqdefault.jpg",
+  "spec": {
+   "title": "bad guy",
+   "artist": "Billie Eilish",
+   "genres": [
+    "electropop",
+    "alt pop"
+   ],
+   "moods": [
+    "dark",
+    "playful"
+   ],
+   "vibe_tags": [
+    "late night"
+   ],
+   "energy": 0.43,
+   "valence": 0.56,
+   "danceability": 0.7,
+   "acousticness": 0.33,
+   "instrumentalness": 0.13,
+   "tempo_bpm": 135,
+   "key": "6A",
+   "instruments": [
+    "sub bass",
+    "finger snaps",
+    "whispered vocal",
+    "synth"
+   ],
+   "structure": "verse → chorus → beat switch",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Whispered vocal and huge sub bass: minimal, menacing, fun.",
+   "youtube_id": "DyDfgMOUjCI",
+   "confidence": 0.8,
+   "set_role": "warm-up",
+   "emotion": "relaxed"
+  }
+ },
+ {
+  "id": "lib065",
+  "title": "Uptown Funk",
+  "channel": "Mark Ronson ft. Bruno Mars",
+  "style": "pop",
+  "year": 2014,
+  "thumbnail": "https://i.ytimg.com/vi/OPf0YbXqDm0/mqdefault.jpg",
+  "spec": {
+   "title": "Uptown Funk",
+   "artist": "Mark Ronson ft. Bruno Mars",
+   "genres": [
+    "funk",
+    "pop"
+   ],
+   "moods": [
+    "swaggering",
+    "joyful"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.91,
+   "valence": 0.93,
+   "danceability": 0.86,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 115,
+   "key": "7A",
+   "instruments": [
+    "horns",
+    "funk guitar",
+    "male vocal",
+    "slap bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Horns, funk guitar and swagger: a 1980s Minneapolis-funk revival.",
+   "youtube_id": "OPf0YbXqDm0",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib066",
+  "title": "Cruel Summer",
+  "channel": "Taylor Swift",
+  "style": "pop",
+  "year": 2019,
+  "thumbnail": "https://i.ytimg.com/vi/ic8j13piAhQ/mqdefault.jpg",
+  "spec": {
+   "title": "Cruel Summer",
+   "artist": "Taylor Swift",
+   "genres": [
+    "synthpop",
+    "pop"
+   ],
+   "moods": [
+    "yearning",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "summer",
+    "drive"
+   ],
+   "energy": 0.7,
+   "valence": 0.56,
+   "danceability": 0.55,
+   "acousticness": 0.12,
+   "instrumentalness": 0,
+   "tempo_bpm": 170,
+   "key": "11B",
+   "instruments": [
+    "synth pad",
+    "female vocal",
+    "drums",
+    "vocoder"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A shouted bridge and a breathless chorus: tension released.",
+   "youtube_id": "ic8j13piAhQ",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib067",
+  "title": "Anti-Hero",
+  "channel": "Taylor Swift",
+  "style": "pop",
+  "year": 2022,
+  "thumbnail": "https://i.ytimg.com/vi/b1kbLwvqugk/mqdefault.jpg",
+  "spec": {
+   "title": "Anti-Hero",
+   "artist": "Taylor Swift",
+   "genres": [
+    "synthpop",
+    "pop"
+   ],
+   "moods": [
+    "self-deprecating",
+    "wistful"
+   ],
+   "vibe_tags": [
+    "late night"
+   ],
+   "energy": 0.64,
+   "valence": 0.53,
+   "danceability": 0.64,
+   "acousticness": 0.13,
+   "instrumentalness": 0,
+   "tempo_bpm": 97,
+   "key": "12B",
+   "instruments": [
+    "synth",
+    "female vocal",
+    "drum machine",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Self-mocking lyric over mid-tempo 80s synthpop.",
+   "youtube_id": "b1kbLwvqugk",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib068",
+  "title": "Flowers",
+  "channel": "Miley Cyrus",
+  "style": "pop",
+  "year": 2023,
+  "thumbnail": "https://i.ytimg.com/vi/G7KNmW9a75Y/mqdefault.jpg",
+  "spec": {
+   "title": "Flowers",
+   "artist": "Miley Cyrus",
+   "genres": [
+    "dance pop",
+    "disco"
+   ],
+   "moods": [
+    "empowered",
+    "breezy"
+   ],
+   "vibe_tags": [
+    "sunny day"
+   ],
+   "energy": 0.68,
+   "valence": 0.65,
+   "danceability": 0.71,
+   "acousticness": 0.06,
+   "instrumentalness": 0,
+   "tempo_bpm": 118,
+   "key": "8A",
+   "instruments": [
+    "disco bass",
+    "female vocal",
+    "strings",
+    "drums"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Breezy disco-pop with a self-love lyric: confident, not pushy.",
+   "youtube_id": "G7KNmW9a75Y",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib069",
+  "title": "Espresso",
+  "channel": "Sabrina Carpenter",
+  "style": "pop",
+  "year": 2024,
+  "thumbnail": "",
+  "spec": {
+   "title": "Espresso",
+   "artist": "Sabrina Carpenter",
+   "genres": [
+    "dance pop",
+    "nu disco"
+   ],
+   "moods": [
+    "cheeky",
+    "flirty"
+   ],
+   "vibe_tags": [
+    "summer",
+    "party"
+   ],
+   "energy": 0.76,
+   "valence": 0.69,
+   "danceability": 0.7,
+   "acousticness": 0.1,
+   "instrumentalness": 0,
+   "tempo_bpm": 104,
+   "key": "",
+   "instruments": [
+    "funk guitar",
+    "female vocal",
+    "bass",
+    "drums"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Cheeky, playful vocal over a light funk-disco groove.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib070",
+  "title": "Padam Padam",
+  "channel": "Kylie Minogue",
+  "style": "pop",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Padam Padam",
+   "artist": "Kylie Minogue",
+   "genres": [
+    "dance pop",
+    "house"
+   ],
+   "moods": [
+    "flirty",
+    "hypnotic"
+   ],
+   "vibe_tags": [
+    "party",
+    "club"
+   ],
+   "energy": 0.8,
+   "valence": 0.6,
+   "danceability": 0.8,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "heartbeat bass",
+    "female vocal",
+    "kick",
+    "synth"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A heartbeat-like hook at club tempo: pop that DJs can play.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib071",
+  "title": "Rain On Me",
+  "channel": "Lady Gaga & Ariana Grande",
+  "style": "pop",
+  "year": 2020,
+  "thumbnail": "https://i.ytimg.com/vi/AoAm4om0wTs/mqdefault.jpg",
+  "spec": {
+   "title": "Rain On Me",
+   "artist": "Lady Gaga & Ariana Grande",
+   "genres": [
+    "dance pop",
+    "house"
+   ],
+   "moods": [
+    "cathartic",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.86,
+   "valence": 0.65,
+   "danceability": 0.67,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 123,
+   "key": "",
+   "instruments": [
+    "90s house piano",
+    "female vocals",
+    "kick",
+    "strings"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "90s house piano and a cathartic lyric: crying on the dancefloor.",
+   "youtube_id": "AoAm4om0wTs",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib072",
+  "title": "Can't Stop the Feeling!",
+  "channel": "Justin Timberlake",
+  "style": "pop",
+  "year": 2016,
+  "thumbnail": "https://i.ytimg.com/vi/ru0K8uYEZWw/mqdefault.jpg",
+  "spec": {
+   "title": "Can't Stop the Feeling!",
+   "artist": "Justin Timberlake",
+   "genres": [
+    "dance pop",
+    "funk"
+   ],
+   "moods": [
+    "joyful",
+    "carefree"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.83,
+   "valence": 0.7,
+   "danceability": 0.67,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 113,
+   "key": "8B",
+   "instruments": [
+    "funk bass",
+    "male vocal",
+    "claps",
+    "guitar"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Pure sunshine funk-pop built for weddings and family parties.",
+   "youtube_id": "ru0K8uYEZWw",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib073",
+  "title": "As It Was",
+  "channel": "Harry Styles",
+  "style": "pop",
+  "year": 2022,
+  "thumbnail": "https://i.ytimg.com/vi/H5v3kku4y6Q/mqdefault.jpg",
+  "spec": {
+   "title": "As It Was",
+   "artist": "Harry Styles",
+   "genres": [
+    "synthpop",
+    "pop rock"
+   ],
+   "moods": [
+    "bittersweet",
+    "nostalgic"
+   ],
+   "vibe_tags": [
+    "drive"
+   ],
+   "energy": 0.73,
+   "valence": 0.66,
+   "danceability": 0.52,
+   "acousticness": 0.34,
+   "instrumentalness": 0,
+   "tempo_bpm": 174,
+   "key": "",
+   "instruments": [
+    "synth riff",
+    "male vocal",
+    "fast drums",
+    "guitar"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A sad lyric hidden under a fast, bright synth riff.",
+   "youtube_id": "H5v3kku4y6Q",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib074",
+  "title": "Watermelon Sugar",
+  "channel": "Harry Styles",
+  "style": "pop",
+  "year": 2019,
+  "thumbnail": "https://i.ytimg.com/vi/E07s5ZYygMg/mqdefault.jpg",
+  "spec": {
+   "title": "Watermelon Sugar",
+   "artist": "Harry Styles",
+   "genres": [
+    "pop rock",
+    "pop"
+   ],
+   "moods": [
+    "sunny",
+    "flirty"
+   ],
+   "vibe_tags": [
+    "summer"
+   ],
+   "energy": 0.82,
+   "valence": 0.56,
+   "danceability": 0.55,
+   "acousticness": 0.12,
+   "instrumentalness": 0,
+   "tempo_bpm": 95,
+   "key": "",
+   "instruments": [
+    "horns",
+    "male vocal",
+    "guitar",
+    "drums"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "70s-style soft rock with horns: sunny and loose.",
+   "youtube_id": "E07s5ZYygMg",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib075",
+  "title": "Heat Waves",
+  "channel": "Glass Animals",
+  "style": "pop",
+  "year": 2020,
+  "thumbnail": "https://i.ytimg.com/vi/mRD0-GxqHVo/mqdefault.jpg",
+  "spec": {
+   "title": "Heat Waves",
+   "artist": "Glass Animals",
+   "genres": [
+    "indie pop",
+    "psychedelic pop"
+   ],
+   "moods": [
+    "wistful",
+    "hazy"
+   ],
+   "vibe_tags": [
+    "summer",
+    "sunset"
+   ],
+   "energy": 0.53,
+   "valence": 0.53,
+   "danceability": 0.76,
+   "acousticness": 0.44,
+   "instrumentalness": 0,
+   "tempo_bpm": 81,
+   "key": "",
+   "instruments": [
+    "pitched vocal",
+    "warm synth",
+    "hip-hop drums",
+    "guitar"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Hazy synths and a slow hip-hop beat: summer nostalgia.",
+   "youtube_id": "mRD0-GxqHVo",
+   "confidence": 0.65,
+   "set_role": "warm-up",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib076",
+  "title": "Sunflower",
+  "channel": "Post Malone & Swae Lee",
+  "style": "pop",
+  "year": 2018,
+  "thumbnail": "https://i.ytimg.com/vi/ApXoWvfEYVU/mqdefault.jpg",
+  "spec": {
+   "title": "Sunflower",
+   "artist": "Post Malone & Swae Lee",
+   "genres": [
+    "pop",
+    "hip hop"
+   ],
+   "moods": [
+    "dreamy",
+    "sweet"
+   ],
+   "vibe_tags": [
+    "summer"
+   ],
+   "energy": 0.48,
+   "valence": 0.91,
+   "danceability": 0.76,
+   "acousticness": 0.56,
+   "instrumentalness": 0,
+   "tempo_bpm": 90,
+   "key": "10B",
+   "instruments": [
+    "clean guitar",
+    "male vocals",
+    "808",
+    "synth"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Gentle melodic rap-pop: relaxed and sweet.",
+   "youtube_id": "ApXoWvfEYVU",
+   "confidence": 0.8,
+   "set_role": "warm-up",
+   "emotion": "relaxed"
+  }
+ },
+ {
+  "id": "lib077",
+  "title": "good 4 u",
+  "channel": "Olivia Rodrigo",
+  "style": "pop",
+  "year": 2021,
+  "thumbnail": "https://i.ytimg.com/vi/gNi_6U5Pm_o/mqdefault.jpg",
+  "spec": {
+   "title": "good 4 u",
+   "artist": "Olivia Rodrigo",
+   "genres": [
+    "pop punk",
+    "pop"
+   ],
+   "moods": [
+    "angry",
+    "defiant"
+   ],
+   "vibe_tags": [
+    "gym",
+    "car singalong"
+   ],
+   "energy": 0.66,
+   "valence": 0.69,
+   "danceability": 0.56,
+   "acousticness": 0.3,
+   "instrumentalness": 0,
+   "tempo_bpm": 167,
+   "key": "11A",
+   "instruments": [
+    "distorted guitar",
+    "female vocal",
+    "drums",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A pop-punk revival: bratty anger with a pop chorus.",
+   "youtube_id": "gNi_6U5Pm_o",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib078",
+  "title": "Dynamite",
+  "channel": "BTS",
+  "style": "pop",
+  "year": 2020,
+  "thumbnail": "https://i.ytimg.com/vi/gdZLi9oWNZg/mqdefault.jpg",
+  "spec": {
+   "title": "Dynamite",
+   "artist": "BTS",
+   "genres": [
+    "k-pop",
+    "disco"
+   ],
+   "moods": [
+    "joyful",
+    "sunny"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.77,
+   "valence": 0.74,
+   "danceability": 0.75,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 114,
+   "key": "",
+   "instruments": [
+    "disco bass",
+    "horns",
+    "male vocals",
+    "claps"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "Retro disco-pop with horns: bright, clean, upbeat.",
+   "youtube_id": "gdZLi9oWNZg",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib079",
+  "title": "Greedy",
+  "channel": "Tate McRae",
+  "style": "pop",
+  "year": 2023,
+  "thumbnail": "",
+  "spec": {
+   "title": "Greedy",
+   "artist": "Tate McRae",
+   "genres": [
+    "dance pop",
+    "pop"
+   ],
+   "moods": [
+    "sassy",
+    "confident"
+   ],
+   "vibe_tags": [
+    "party",
+    "pregame"
+   ],
+   "energy": 0.73,
+   "valence": 0.84,
+   "danceability": 0.75,
+   "acousticness": 0.25,
+   "instrumentalness": 0,
+   "tempo_bpm": 111,
+   "key": "",
+   "instruments": [
+    "guitar riff",
+    "female vocal",
+    "drums",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A choppy guitar riff and a sassy vocal: 2000s pop revived.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib080",
+  "title": "Feel It Still",
+  "channel": "Portugal. The Man",
+  "style": "pop",
+  "year": 2017,
+  "thumbnail": "https://i.ytimg.com/vi/pBkHHoOIIn8/mqdefault.jpg",
+  "spec": {
+   "title": "Feel It Still",
+   "artist": "Portugal. The Man",
+   "genres": [
+    "indie pop",
+    "funk"
+   ],
+   "moods": [
+    "cool",
+    "groovy"
+   ],
+   "vibe_tags": [
+    "road trip"
+   ],
+   "energy": 0.7,
+   "valence": 0.75,
+   "danceability": 0.8,
+   "acousticness": 0.04,
+   "instrumentalness": 0,
+   "tempo_bpm": 79,
+   "key": "12A",
+   "instruments": [
+    "bass riff",
+    "falsetto vocal",
+    "handclaps",
+    "horns"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A Motown-style bass riff and falsetto: retro, cool and groovy.",
+   "youtube_id": "pBkHHoOIIn8",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib081",
+  "title": "Do I Wanna Know?",
+  "channel": "Arctic Monkeys",
+  "style": "rock",
+  "year": 2013,
+  "thumbnail": "https://i.ytimg.com/vi/bpOSxM0rNPM/mqdefault.jpg",
+  "spec": {
+   "title": "Do I Wanna Know?",
+   "artist": "Arctic Monkeys",
+   "genres": [
+    "indie rock",
+    "alternative rock"
+   ],
+   "moods": [
+    "brooding",
+    "seductive"
+   ],
+   "vibe_tags": [
+    "late night"
+   ],
+   "energy": 0.53,
+   "valence": 0.41,
+   "danceability": 0.55,
+   "acousticness": 0.2,
+   "instrumentalness": 0,
+   "tempo_bpm": 85,
+   "key": "6A",
+   "instruments": [
+    "fuzzy guitar riff",
+    "stomp-clap drums",
+    "male vocal",
+    "bass"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A slow, heavy riff and a late-night lyric: menace at low speed.",
+   "youtube_id": "bpOSxM0rNPM",
+   "confidence": 0.8,
+   "set_role": "warm-up",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib082",
+  "title": "R U Mine?",
+  "channel": "Arctic Monkeys",
+  "style": "rock",
+  "year": 2012,
+  "thumbnail": "",
+  "spec": {
+   "title": "R U Mine?",
+   "artist": "Arctic Monkeys",
+   "genres": [
+    "indie rock",
+    "hard rock"
+   ],
+   "moods": [
+    "urgent",
+    "swaggering"
+   ],
+   "vibe_tags": [
+    "drive",
+    "gym"
+   ],
+   "energy": 0.82,
+   "valence": 0.5,
+   "danceability": 0.52,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 98,
+   "key": "",
+   "instruments": [
+    "heavy guitar riff",
+    "falsetto backing",
+    "drums",
+    "bass"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Heavy stoner-rock riffs with a falsetto hook: urgent and cocky.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib083",
+  "title": "I Bet You Look Good on the Dancefloor",
+  "channel": "Arctic Monkeys",
+  "style": "rock",
+  "year": 2005,
+  "thumbnail": "",
+  "spec": {
+   "title": "I Bet You Look Good on the Dancefloor",
+   "artist": "Arctic Monkeys",
+   "genres": [
+    "indie rock",
+    "garage rock"
+   ],
+   "moods": [
+    "frantic",
+    "cheeky"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.95,
+   "valence": 0.55,
+   "danceability": 0.5,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 103,
+   "key": "",
+   "instruments": [
+    "jagged guitars",
+    "fast drums",
+    "male vocal",
+    "bass"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "Frantic garage guitars about a dancefloor: rock that wants you to dance.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib084",
+  "title": "Mr. Brightside",
+  "channel": "The Killers",
+  "style": "rock",
+  "year": 2004,
+  "thumbnail": "https://i.ytimg.com/vi/gGdGFtwCNBE/mqdefault.jpg",
+  "spec": {
+   "title": "Mr. Brightside",
+   "artist": "The Killers",
+   "genres": [
+    "indie rock",
+    "alternative rock"
+   ],
+   "moods": [
+    "anxious",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "singalong"
+   ],
+   "energy": 0.92,
+   "valence": 0.24,
+   "danceability": 0.35,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 148,
+   "key": "3B",
+   "instruments": [
+    "driving guitar",
+    "synth pad",
+    "male vocal",
+    "drums"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "Jealous lyric, relentless eighth-note drive: the eternal sing-along.",
+   "youtube_id": "gGdGFtwCNBE",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib085",
+  "title": "Seven Nation Army",
+  "channel": "The White Stripes",
+  "style": "rock",
+  "year": 2003,
+  "thumbnail": "https://i.ytimg.com/vi/0J2QdDbelmY/mqdefault.jpg",
+  "spec": {
+   "title": "Seven Nation Army",
+   "artist": "The White Stripes",
+   "genres": [
+    "garage rock"
+   ],
+   "moods": [
+    "menacing",
+    "driving"
+   ],
+   "vibe_tags": [
+    "stadium"
+   ],
+   "energy": 0.46,
+   "valence": 0.32,
+   "danceability": 0.74,
+   "acousticness": 0.01,
+   "instrumentalness": 0.2,
+   "tempo_bpm": 124,
+   "key": "9A",
+   "instruments": [
+    "octave-pedal guitar riff",
+    "kick-heavy drums",
+    "male vocal"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "One riff played as bass, at a house-like 124 BPM: why it works in DJ sets.",
+   "youtube_id": "0J2QdDbelmY",
+   "confidence": 0.8,
+   "set_role": "warm-up",
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "lib086",
+  "title": "Lonely Boy",
+  "channel": "The Black Keys",
+  "style": "rock",
+  "year": 2011,
+  "thumbnail": "https://i.ytimg.com/vi/a_426RiwST8/mqdefault.jpg",
+  "spec": {
+   "title": "Lonely Boy",
+   "artist": "The Black Keys",
+   "genres": [
+    "garage rock",
+    "rock"
+   ],
+   "moods": [
+    "upbeat",
+    "raw"
+   ],
+   "vibe_tags": [
+    "drive"
+   ],
+   "energy": 0.86,
+   "valence": 0.7,
+   "danceability": 0.56,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 167,
+   "key": "",
+   "instruments": [
+    "fuzzy guitar",
+    "organ",
+    "male vocal",
+    "drums"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Raw blues-rock riff at a gallop: simple and catchy.",
+   "youtube_id": "a_426RiwST8",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib087",
+  "title": "Believer",
+  "channel": "Imagine Dragons",
+  "style": "rock",
+  "year": 2017,
+  "thumbnail": "https://i.ytimg.com/vi/7wtfhZwyrcc/mqdefault.jpg",
+  "spec": {
+   "title": "Believer",
+   "artist": "Imagine Dragons",
+   "genres": [
+    "pop rock",
+    "alternative rock"
+   ],
+   "moods": [
+    "defiant",
+    "intense"
+   ],
+   "vibe_tags": [
+    "gym"
+   ],
+   "energy": 0.78,
+   "valence": 0.67,
+   "danceability": 0.78,
+   "acousticness": 0.06,
+   "instrumentalness": 0,
+   "tempo_bpm": 125,
+   "key": "3A",
+   "instruments": [
+    "stomping drums",
+    "male vocal",
+    "bass",
+    "synth"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Stomping drums and a shouted chorus: stadium rock built for workouts.",
+   "youtube_id": "7wtfhZwyrcc",
+   "confidence": 0.8,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib088",
+  "title": "Thunder",
+  "channel": "Imagine Dragons",
+  "style": "rock",
+  "year": 2017,
+  "thumbnail": "https://i.ytimg.com/vi/fKopy74weus/mqdefault.jpg",
+  "spec": {
+   "title": "Thunder",
+   "artist": "Imagine Dragons",
+   "genres": [
+    "pop rock"
+   ],
+   "moods": [
+    "triumphant",
+    "quirky"
+   ],
+   "vibe_tags": [
+    "gym",
+    "stadium"
+   ],
+   "energy": 0.82,
+   "valence": 0.29,
+   "danceability": 0.61,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 168,
+   "key": "8B",
+   "instruments": [
+    "pitched vocal",
+    "claps",
+    "synth bass",
+    "male vocal"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A pitched-up vocal hook and claps: more pop than rock.",
+   "youtube_id": "fKopy74weus",
+   "confidence": 0.8,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib089",
+  "title": "High Hopes",
+  "channel": "Panic! At The Disco",
+  "style": "rock",
+  "year": 2018,
+  "thumbnail": "https://i.ytimg.com/vi/IPXIgEAGe4U/mqdefault.jpg",
+  "spec": {
+   "title": "High Hopes",
+   "artist": "Panic! At The Disco",
+   "genres": [
+    "pop rock"
+   ],
+   "moods": [
+    "triumphant",
+    "hopeful"
+   ],
+   "vibe_tags": [
+    "gym",
+    "graduation"
+   ],
+   "energy": 0.9,
+   "valence": 0.68,
+   "danceability": 0.58,
+   "acousticness": 0.02,
+   "instrumentalness": 0,
+   "tempo_bpm": 82,
+   "key": "",
+   "instruments": [
+    "brass",
+    "male vocal",
+    "big drums",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Brass and a huge chorus: triumph, built for stadiums.",
+   "youtube_id": "IPXIgEAGe4U",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib090",
+  "title": "Beggin'",
+  "channel": "Måneskin",
+  "style": "rock",
+  "year": 2021,
+  "thumbnail": "",
+  "spec": {
+   "title": "Beggin'",
+   "artist": "Måneskin",
+   "genres": [
+    "rock",
+    "pop rock"
+   ],
+   "moods": [
+    "urgent",
+    "swaggering"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.89,
+   "valence": 0.58,
+   "danceability": 0.71,
+   "acousticness": 0.13,
+   "instrumentalness": 0,
+   "tempo_bpm": 134,
+   "key": "",
+   "instruments": [
+    "funk-rock guitar",
+    "male vocal",
+    "bass",
+    "drums"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2020s",
+   "vocal_style": "sung",
+   "summary": "A 60s soul cover played as glam rock: swagger and speed.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib091",
+  "title": "Electric Love",
+  "channel": "BØRNS",
+  "style": "rock",
+  "year": 2015,
+  "thumbnail": "https://i.ytimg.com/vi/RYr96YYEaZY/mqdefault.jpg",
+  "spec": {
+   "title": "Electric Love",
+   "artist": "BØRNS",
+   "genres": [
+    "indie pop",
+    "glam rock"
+   ],
+   "moods": [
+    "dreamy",
+    "euphoric"
+   ],
+   "vibe_tags": [
+    "summer",
+    "drive"
+   ],
+   "energy": 0.8,
+   "valence": 0.45,
+   "danceability": 0.45,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "fuzzy guitar",
+    "falsetto vocal",
+    "synth",
+    "drums"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Glam-rock falsetto and fuzz: dreamy but loud.",
+   "youtube_id": "RYr96YYEaZY",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib092",
+  "title": "Little Dark Age",
+  "channel": "MGMT",
+  "style": "rock",
+  "year": 2017,
+  "thumbnail": "https://i.ytimg.com/vi/rtL5oMyBHPs/mqdefault.jpg",
+  "spec": {
+   "title": "Little Dark Age",
+   "artist": "MGMT",
+   "genres": [
+    "synthpop",
+    "post-punk"
+   ],
+   "moods": [
+    "dark",
+    "gothic"
+   ],
+   "vibe_tags": [
+    "late night"
+   ],
+   "energy": 0.7,
+   "valence": 0.62,
+   "danceability": 0.7,
+   "acousticness": 0.01,
+   "instrumentalness": 0.1,
+   "tempo_bpm": 105,
+   "key": "",
+   "instruments": [
+    "80s synth",
+    "deep male vocal",
+    "drum machine",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Gothic 80s synths and a deep vocal: post-punk revival.",
+   "youtube_id": "rtL5oMyBHPs",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib093",
+  "title": "Take Me Out",
+  "channel": "Franz Ferdinand",
+  "style": "rock",
+  "year": 2004,
+  "thumbnail": "https://i.ytimg.com/vi/GhCXAiNz9Jo/mqdefault.jpg",
+  "spec": {
+   "title": "Take Me Out",
+   "artist": "Franz Ferdinand",
+   "genres": [
+    "indie rock",
+    "dance rock"
+   ],
+   "moods": [
+    "cool",
+    "driving"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.66,
+   "valence": 0.67,
+   "danceability": 0.73,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 105,
+   "key": "",
+   "instruments": [
+    "angular guitar",
+    "four-on-the-floor drums",
+    "male vocal",
+    "bass"
+   ],
+   "structure": "slow intro → tempo switch → riff → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "A tempo switch into a disco-rock beat: guitar music made for dancing.",
+   "youtube_id": "GhCXAiNz9Jo",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib094",
+  "title": "The Sound",
+  "channel": "The 1975",
+  "style": "rock",
+  "year": 2016,
+  "thumbnail": "",
+  "spec": {
+   "title": "The Sound",
+   "artist": "The 1975",
+   "genres": [
+    "pop rock",
+    "synthpop"
+   ],
+   "moods": [
+    "euphoric",
+    "playful"
+   ],
+   "vibe_tags": [
+    "party"
+   ],
+   "energy": 0.87,
+   "valence": 0.65,
+   "danceability": 0.74,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 122,
+   "key": "",
+   "instruments": [
+    "house piano",
+    "male vocal",
+    "four-on-the-floor kick",
+    "guitar"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "House piano and a four-on-the-floor kick inside a rock band song.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib095",
+  "title": "The Less I Know The Better",
+  "channel": "Tame Impala",
+  "style": "rock",
+  "year": 2015,
+  "thumbnail": "",
+  "spec": {
+   "title": "The Less I Know The Better",
+   "artist": "Tame Impala",
+   "genres": [
+    "psychedelic rock",
+    "indie"
+   ],
+   "moods": [
+    "groovy",
+    "bittersweet"
+   ],
+   "vibe_tags": [
+    "summer"
+   ],
+   "energy": 0.74,
+   "valence": 0.78,
+   "danceability": 0.64,
+   "acousticness": 0.01,
+   "instrumentalness": 0,
+   "tempo_bpm": 117,
+   "key": "",
+   "instruments": [
+    "disco bass",
+    "phased guitar",
+    "falsetto",
+    "drums"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "A disco bassline inside psychedelic rock: groovy heartbreak.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib096",
+  "title": "Sweater Weather",
+  "channel": "The Neighbourhood",
+  "style": "rock",
+  "year": 2013,
+  "thumbnail": "",
+  "spec": {
+   "title": "Sweater Weather",
+   "artist": "The Neighbourhood",
+   "genres": [
+    "indie rock",
+    "alt pop"
+   ],
+   "moods": [
+    "moody",
+    "romantic"
+   ],
+   "vibe_tags": [
+    "rainy day",
+    "late night"
+   ],
+   "energy": 0.55,
+   "valence": 0.4,
+   "danceability": 0.61,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 124,
+   "key": "",
+   "instruments": [
+    "clean guitar",
+    "male vocal",
+    "drums",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Moody and intimate; slow-feeling despite a mid tempo.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib097",
+  "title": "Stressed Out",
+  "channel": "Twenty One Pilots",
+  "style": "rock",
+  "year": 2015,
+  "thumbnail": "https://i.ytimg.com/vi/pXRviuL6vMY/mqdefault.jpg",
+  "spec": {
+   "title": "Stressed Out",
+   "artist": "Twenty One Pilots",
+   "genres": [
+    "alternative rock",
+    "indie pop"
+   ],
+   "moods": [
+    "nostalgic",
+    "anxious"
+   ],
+   "vibe_tags": [
+    "late night"
+   ],
+   "energy": 0.64,
+   "valence": 0.65,
+   "danceability": 0.73,
+   "acousticness": 0.05,
+   "instrumentalness": 0,
+   "tempo_bpm": 170,
+   "key": "",
+   "instruments": [
+    "synth bass",
+    "male vocal and rap",
+    "drums",
+    "piano"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Half rap, half rock: nostalgic anxiety on a hip-hop beat.",
+   "youtube_id": "pXRviuL6vMY",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "lib098",
+  "title": "Way Down We Go",
+  "channel": "KALEO",
+  "style": "rock",
+  "year": 2015,
+  "thumbnail": "",
+  "spec": {
+   "title": "Way Down We Go",
+   "artist": "KALEO",
+   "genres": [
+    "blues rock",
+    "alternative rock"
+   ],
+   "moods": [
+    "haunting",
+    "brooding"
+   ],
+   "vibe_tags": [
+    "rainy day"
+   ],
+   "energy": 0.42,
+   "valence": 0.3,
+   "danceability": 0.55,
+   "acousticness": 0.2,
+   "instrumentalness": 0,
+   "tempo_bpm": 82,
+   "key": "",
+   "instruments": [
+    "slide guitar",
+    "falsetto male vocal",
+    "stomp",
+    "bass"
+   ],
+   "structure": "verse → chorus → verse → chorus → bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Blues falsetto and a slow stomp: dark and heavy, not fast.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "warm-up",
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "lib099",
+  "title": "Uprising",
+  "channel": "Muse",
+  "style": "rock",
+  "year": 2009,
+  "thumbnail": "",
+  "spec": {
+   "title": "Uprising",
+   "artist": "Muse",
+   "genres": [
+    "alternative rock"
+   ],
+   "moods": [
+    "defiant",
+    "intense"
+   ],
+   "vibe_tags": [
+    "stadium"
+   ],
+   "energy": 0.9,
+   "valence": 0.4,
+   "danceability": 0.6,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 128,
+   "key": "",
+   "instruments": [
+    "glam stomp drums",
+    "synth bass",
+    "male vocal",
+    "guitar"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2000s",
+   "vocal_style": "sung",
+   "summary": "Glam-rock stomp at 128 BPM: rock with a dance-music pulse.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "peak",
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "lib100",
+  "title": "Mountain at My Gates",
+  "channel": "Foals",
+  "style": "rock",
+  "year": 2015,
+  "thumbnail": "",
+  "spec": {
+   "title": "Mountain at My Gates",
+   "artist": "Foals",
+   "genres": [
+    "indie rock"
+   ],
+   "moods": [
+    "yearning",
+    "driving"
+   ],
+   "vibe_tags": [
+    "drive"
+   ],
+   "energy": 0.75,
+   "valence": 0.45,
+   "danceability": 0.5,
+   "acousticness": 0,
+   "instrumentalness": 0,
+   "tempo_bpm": 120,
+   "key": "",
+   "instruments": [
+    "looped guitar",
+    "male vocal",
+    "drums",
+    "bass"
+   ],
+   "structure": "riff intro → verse → chorus → solo/bridge → chorus",
+   "era": "2010s",
+   "vocal_style": "sung",
+   "summary": "Looped guitar building to a big release: rock that builds like dance music.",
+   "youtube_id": "",
+   "confidence": 0.65,
+   "set_role": "build",
+   "emotion": "angry"
+  }
+ }
+]

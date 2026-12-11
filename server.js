@@ -6,7 +6,7 @@ import * as ai from './src/ai.js';
 import { specFromFeatures } from './src/heuristic.js';
 import { normalizeSpec } from './src/spec-schema.js';
 import { rankSongs, explain } from './src/match.js';
-import { DEMO_LIBRARY } from './src/demo.js';
+import { DEMO_LIBRARY, withSeedLibrary } from './src/demo.js';
 
 const PORT = process.env.PORT || 3000;
 const DEMO = process.env.DEMO === '1' || !yt.googleConfigured();
@@ -22,6 +22,8 @@ function saveLibrary(lib) {
   fs.writeFileSync(LIB_PATH, JSON.stringify(lib));
 }
 let library = loadLibrary();
+// Songs to match against: your liked songs + the Seedlist 100 (just the 100 in demo mode).
+const pool = () => (DEMO ? library.songs : withSeedLibrary(library.songs));
 let syncJob = { running: false, step: '', done: 0, total: 0, error: null };
 
 async function syncLibrary() {
@@ -111,14 +113,14 @@ app.post('/api/seed', wrap(async (req, res) => {
     const videoId = yt.videoIdFromLink(q);
     let info = null;
     if (videoId) {
-      info = library.songs.find((s) => s.id === videoId) || null;
-      if (info?.spec) return res.json({ spec: info.spec, source: 'library', excludeId: videoId });
+      info = pool().find((s) => s.id === videoId || s.spec?.youtube_id === videoId) || null;
+      if (info?.spec) return res.json({ spec: info.spec, source: 'library', excludeId: info.id });
       if (!info && !DEMO && yt.isSignedIn()) info = await yt.fetchVideo(videoId);
       if (!info && !ai.aiEnabled()) throw fail(400, 'Could not read that video.');
     }
     if (!ai.aiEnabled()) {
       // Without AI we can only use songs we already have specs for.
-      const hit = library.songs.find((s) => s.spec && `${s.title} ${s.channel}`.toLowerCase().includes(q.toLowerCase()));
+      const hit = pool().find((s) => s.spec && `${s.title} ${s.channel}`.toLowerCase().includes(q.toLowerCase()));
       if (hit) return res.json({ spec: hit.spec, source: 'library', excludeId: hit.id });
       throw fail(400, 'Writing a spec from a song name needs AI. Add an Anthropic key, or upload the audio file instead.');
     }
@@ -134,7 +136,7 @@ app.post('/api/match', wrap(async (req, res) => {
   if (!raw) throw fail(400, 'Missing spec.');
   const seed = normalizeSpec(raw);
   const n = Math.min(100, Math.max(5, Number(count) || 25));
-  const ranked = rankSongs(seed, library.songs, { excludeId });
+  const ranked = rankSongs(seed, pool(), { excludeId });
   if (!ranked.length) throw fail(400, 'Your library has no songs with vibe specs yet. Sync it first.');
 
   const shape = (s, reason) => ({
@@ -153,7 +155,7 @@ app.post('/api/match', wrap(async (req, res) => {
     }
   }
   picks ??= ranked.slice(0, n).map((s) => shape(s, explain(seed, s)));
-  res.json({ picks, method, note, librarySize: library.songs.length });
+  res.json({ picks, method, note, librarySize: pool().length });
 }));
 
 app.post('/api/playlist', wrap(async (req, res) => {

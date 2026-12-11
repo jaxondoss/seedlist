@@ -31,25 +31,27 @@ test('tags: exact > shared word > nothing', () => {
   assert.ok(exact > partial && partial > none);
 });
 
-test('a calm folk seed ranks calm acoustic songs first, not hype songs', () => {
-  const t = top(byTitle('Holocene'), 4);
-  assert.ok(t.includes('Skinny Love'), t.join(', '));
-  assert.ok(!t.includes('Lose Yourself') && !t.includes('HUMBLE.'));
+const styleOf = (t) => DEMO_LIBRARY.find((s) => s.title === t).style;
+
+test('a tech house seed ranks house first, never rock', () => {
+  const t = top(byTitle('Losing It'), 8);
+  assert.ok(t.every((x) => ['house', 'electronic house'].includes(styleOf(x))), t.join(', '));
 });
 
-test('a workout hip hop seed ranks hip hop first', () => {
-  const t = top(byTitle('HUMBLE.'), 3);
-  assert.ok(t.includes('Lose Yourself'), t.join(', '));
+test('a disco-pop seed finds disco-pop and nu disco, not festival big room', () => {
+  const t = top(byTitle('Levitating'), 6);
+  assert.ok(t.some((x) => ['Dance The Night', "Don't Start Now", 'Flowers', 'Dynamite'].includes(x)), t.join(', '));
+  assert.ok(!t.includes('Animals') && !t.includes('Tsunami'), t.join(', '));
 });
 
-test('a synthwave night-drive seed finds other night-drive synth songs', () => {
-  const t = top(byTitle('Nightcall'), 4);
-  assert.ok(t.includes('Resonance') || t.includes('Midnight City'), t.join(', '));
+test('a brooding indie rock seed ranks rock first', () => {
+  const t = top(byTitle('Do I Wanna Know?'), 5);
+  assert.ok(t.filter((x) => styleOf(x) === 'rock').length >= 3, t.join(', '));
 });
 
 test('the seed song itself is left out of results', () => {
-  const t = rankSongs(byTitle('Holocene'), DEMO_LIBRARY).map((s) => s.title);
-  assert.ok(!t.includes('Holocene'));
+  const t = rankSongs(byTitle('Cola'), DEMO_LIBRARY).map((s) => s.title);
+  assert.ok(!t.includes('Cola'));
 });
 
 test('normalizeSpec clamps numbers and cleans tags', () => {
@@ -85,17 +87,17 @@ test('YouTube helpers: music filter, link parsing, " - Topic" channels', () => {
 });
 
 test('a seed with no genres is matched on sound and mood only', () => {
-  const seed = { ...byTitle('Holocene'), genres: [] };
+  const seed = { ...byTitle('Way Down We Go'), genres: [] };
   const t = top(seed, 5);
-  assert.ok(!t.includes('Blinding Lights') && !t.includes('Lose Yourself'), t.join(', '));
+  assert.ok(!t.includes('Animals') && !t.includes('Losing It'), t.join(', '));
 });
 
 test('emotion labels follow the 4-corner mood map', async () => {
   const { emotionOf } = await import('../src/spec-schema.js');
-  assert.equal(emotionOf(byTitle('Get Lucky')), 'happy');
-  assert.equal(emotionOf(byTitle('Smells Like Teen Spirit')), 'angry');
-  assert.equal(emotionOf(byTitle('Holocene')), 'sad');
-  assert.equal(emotionOf(byTitle('Banana Pancakes')), 'relaxed');
+  assert.equal(emotionOf(byTitle('Uptown Funk')), 'happy');
+  assert.equal(emotionOf(byTitle('Animals')), 'angry');
+  assert.equal(emotionOf(byTitle('Way Down We Go')), 'sad');
+  assert.equal(emotionOf(byTitle('Sunflower')), 'relaxed');
 });
 
 test('emotion: same corner scores 1, neighbour 0.4, opposite 0', async () => {
@@ -161,4 +163,16 @@ test('variety: no more than 2 songs per artist near the top', () => {
   assert.equal(out.filter((id) => id.startsWith('a')).length, 3);
   assert.equal(out.at(-1)[0], 'a', out.join(','));          // A's third song drops to the bottom
   assert.ok(out.indexOf('b1') < 3, out.join(','));
+});
+
+test('the Seedlist 100 is complete and labeled', async () => {
+  const { withSeedLibrary } = await import('../src/demo.js');
+  assert.equal(DEMO_LIBRARY.length, 100);
+  for (const s of DEMO_LIBRARY) {
+    assert.ok(s.spec.tempo_bpm > 0 && s.spec.genres.length && s.spec.instruments.length && s.spec.structure && s.spec.summary, s.title);
+    assert.ok(['warm-up', 'build', 'peak', 'cool-down'].includes(s.spec.set_role), s.title);
+  }
+  // Your own copy of a song wins; the library copy is not added twice.
+  const mine = [{ id: '4NRXx6U8ABQ', title: 'Blinding Lights', channel: 'The Weeknd', spec: byTitle('Blinding Lights') }];
+  assert.equal(withSeedLibrary(mine).length, 100);
 });
