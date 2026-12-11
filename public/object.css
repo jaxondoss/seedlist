@@ -33,10 +33,12 @@ button, input, select { font: inherit; color: inherit; }
 .well.tucked { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.6); }
 .well .ring { position: absolute; left: 50%; top: 32px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none;
   border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 40px rgba(255,255,255,.08), inset 0 0 30px rgba(255,255,255,.05);
-  animation: breathe 3.2s ease-in-out infinite; }
+  }
+/* Breathes only while you're aiming at it, so the idle screen costs nothing to draw. */
+.well:hover .ring, .well:focus-within .ring { animation: breathe 3.2s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.12); opacity: .5; } }
 .well input { position: relative; width: 100%; padding: 18px 24px; border-radius: 99px; text-align: center; font-size: 22px;
-  background: rgba(10, 10, 16, .82); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(10px);
+  background: rgba(10, 10, 16, .9); border: 1px solid rgba(255,255,255,.28);
   box-shadow: 0 0 0 6px rgba(255,255,255,.03), 0 12px 40px rgba(0,0,0,.5); }
 .well input::placeholder { color: #8a8a9c; letter-spacing: .04em; }
 .wellrow { display: flex; gap: 10px; }
@@ -136,5 +138,5 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .bar i, .well { transition: none; }
-  .well .ring { animation: none; }
+  .well .ring, .well:hover .ring, .well:focus-within .ring { animation: none; }
 }
