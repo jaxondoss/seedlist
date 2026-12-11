@@ -106,3 +106,22 @@ export async function createPlaylist({ title, description, privacy = 'private', 
   }
   return { id: playlistId, url: `https://www.youtube.com/playlist?list=${playlistId}`, added, failed };
 }
+
+/** Small calls the playlist queue uses (src/playlist-queue.js). */
+export const queueApi = {
+  async createPlaylist(title, description, privacy) {
+    const pl = await yt().playlists.insert({ part: ['snippet', 'status'], requestBody: { snippet: { title, description }, status: { privacyStatus: privacy } } });
+    return pl.data.id;
+  },
+  async videoTitles(ids) {
+    const res = await yt().videos.list({ id: ids, part: ['snippet'], maxResults: 50 });
+    return new Map((res.data.items || []).map((v) => [v.id, v.snippet.title]));
+  },
+  async search(q) {
+    const res = await yt().search.list({ q, part: ['id'], type: ['video'], videoCategoryId: '10', maxResults: 1 });
+    return res.data.items?.[0]?.id?.videoId || null;
+  },
+  async insert(playlistId, videoId) {
+    await yt().playlistItems.insert({ part: ['snippet'], requestBody: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId } } } });
+  },
+};

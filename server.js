@@ -8,6 +8,7 @@ import { normalizeSpec } from './src/spec-schema.js';
 import { rankSongs, explain } from './src/match.js';
 import { DEMO_LIBRARY, withSeedLibrary } from './src/demo.js';
 import { toPercent, labelFor } from './src/calibrate.js';
+import { loadQueue, saveQueue, newJob, runJob, describe, pacificDay } from './src/playlist-queue.js';
 import { loadFeedback, saveFeedback, record, applyFeedback, seedKeyOf } from './src/feedback.js';
 
 const PORT = process.env.PORT || 3000;
@@ -176,14 +177,38 @@ app.post('/api/feedback', (req, res) => {
   res.json({ ok: true });
 });
 
+// Create a playlist. Songs with a known video id are added directly; the rest are found by search.
+// If YouTube's daily limit runs out, the job is saved and finishes the next day.
+const queue = loadQueue();
 app.post('/api/playlist', wrap(async (req, res) => {
-  const { title, description = '', privacy = 'private', videoIds } = req.body || {};
-  if (!title || !Array.isArray(videoIds) || !videoIds.length) throw fail(400, 'Need a name and at least one song.');
+  const { title, description = '', privacy = 'private', items } = req.body || {};
+  if (!title || !Array.isArray(items) || !items.length) throw fail(400, 'Need a name and at least one song.');
   if (!['private', 'unlisted', 'public'].includes(privacy)) throw fail(400, 'Bad privacy setting.');
-  if (DEMO) return res.json({ demo: true, added: videoIds.length, url: null });
+  const clean = items.slice(0, 200).map((it) => ({ videoId: /^[\w-]{11}$/.test(it.videoId || '') ? it.videoId : null, title: String(it.title || '').slice(0, 200), artist: String(it.artist || '').slice(0, 200) }));
+  if (DEMO) return res.json({ demo: true, total: clean.length, known: clean.filter((x) => x.videoId).length });
   if (!yt.isSignedIn()) throw fail(401, 'Sign in with Google first.');
-  res.json(await yt.createPlaylist({ title: String(title).slice(0, 150), description: String(description).slice(0, 4000), privacy, videoIds }));
+  const job = newJob({ title: String(title).slice(0, 150), description: String(description).slice(0, 4000), privacy, items: clean });
+  queue.jobs.push(job);
+  const r = await runJob(job, queue.quota, yt.queueApi);
+  saveQueue(queue);
+  res.json({ ...r, jobId: job.id, message: describe(r), url: job.playlistId ? `https://www.youtube.com/playlist?list=${job.playlistId}` : null });
 }));
+
+// Unfinished playlists, and finishing them once a new YouTube day starts.
+app.get('/api/playlist/pending', (req, res) => {
+  res.json({ pending: queue.jobs.filter((j) => !j.done).map((j) => ({ id: j.id, title: j.title, left: j.items.filter((x) => x.status === 'todo').length })) });
+});
+async function resumePending() {
+  if (DEMO || !yt.isSignedIn()) return;
+  for (const job of queue.jobs.filter((j) => !j.done)) {
+    if (queue.quota.day === pacificDay() && queue.quota.units >= 9500) return;
+    try { console.log(`  Playlist "${job.title}": ${describe(await runJob(job, queue.quota, yt.queueApi))}`); }
+    catch (e) { console.log(`  Playlist "${job.title}" could not resume: ${e.message}`); }
+    saveQueue(queue);
+  }
+}
+setInterval(resumePending, 30 * 60 * 1000).unref();
+setTimeout(resumePending, 5000).unref();
 
 app.listen(PORT, () => {
   console.log(`\n  Seedlist running at http://localhost:${PORT}`);
