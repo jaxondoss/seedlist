@@ -167,14 +167,16 @@ These notes back every rule in Seedlist's matching engine (`src/match.js`, `src/
 **Sources:**
 - [YouTube Data API: quota costs](https://developers.google.com/youtube/v3/determine_quota_cost)
 
-## Weights after this research
+## Weights after this research (and after benchmarking)
 | Part | Before | After |
 |---|---|---|
-| Sound (energy, valence, danceability, acoustic, instrumental) | 40% | 35% |
-| Genre | 25% (shared words) | 25% (family tree) |
+| Sound (energy, valence, danceability, acoustic, instrumental) | 40% | 30% |
+| Genre | 25% (shared words) | 30% (shared words first; family tree only as a fallback) |
 | Mood tags | 15% | 10% |
-| Tempo | 10% (±25% for all) | 10% (by genre, ×0.8 for half/double) |
+| Tempo | 10% (±25% for all) | 10% (by genre; ×0.8 for half/double) |
 | Emotion | 10% | 10% |
 | Key | none | 10% (Camelot) |
 
 Any part a seed has no data for is skipped, and the remaining weights are scaled back up to 100%.
+
+**Benchmark note:** the family tree planned in §4 ranked *worse* than shared words when it was the main genre rule (50.8% vs 59.0% top-5). It is now a fallback. See [../AUDIT.md](../AUDIT.md) §3–4.
