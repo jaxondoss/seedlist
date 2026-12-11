@@ -7,35 +7,60 @@
   <link rel="stylesheet" href="object.css" />
 </head>
 <body>
-  <div id="stage" class="stage">
-    <div class="hud tl">
-      <div class="brand">SEEDLIST</div>
-      <div id="status" class="pills"></div>
-      <div id="library" class="library"></div>
-    </div>
-    <a class="hud tr" href="classic.html">List view</a>
+  <div id="app" class="app">
+    <main id="stageBox" class="stagebox">
+      <div class="hud tl">
+        <div class="brand">SEEDLIST</div>
+        <div id="status" class="pills"></div>
+        <div id="library" class="library"></div>
+      </div>
+      <div id="stage" class="stage">
 
-    <div id="tooltip" class="tooltip" hidden></div>
-    <div id="dropHint" class="drophint" hidden>Drop to plant this song</div>
+        <!-- The seed well: drop or type a song into the centre of the shards -->
+        <form id="well" class="hud well">
+          <div class="ring" aria-hidden="true"></div>
+          <input id="query" list="history" placeholder="drop or type a song" autocomplete="off" aria-label="Song name or YouTube link" />
+          <div class="wellrow">
+            <button type="button" id="uploadBtn" class="chip">Upload audio</button>
+            <button type="submit" id="goBtn" class="chip solid">Plant</button>
+          </div>
+          <div id="recent" class="recent"></div>
+          <datalist id="history"></datalist>
+        </form>
 
-    <div class="hud bottom">
-      <p id="msg" class="msg">Drop a song on the shards, or type one below.</p>
-      <form id="bar" class="bar">
-        <button type="button" id="uploadBtn" class="ghost">Upload song</button>
-        <input id="query" placeholder="or type a song / paste a YouTube link" autocomplete="off" />
-        <button type="submit" id="goBtn">Go</button>
-        <label class="mini">Songs <input id="count" type="number" min="5" max="100" value="25" /></label>
-        <label class="mini" id="aiWrap"><input id="useAI" type="checkbox" checked /> AI picks</label>
-        <span class="sep"></span>
-        <input id="plName" placeholder="Playlist name" />
-        <select id="privacy" aria-label="Privacy">
-          <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
-        </select>
-        <button type="button" id="createBtn" class="primary" disabled>Create playlist</button>
-      </form>
-    </div>
-    <input id="file" type="file" accept="audio/*" hidden />
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div id="dropHint" class="drophint" hidden><span>Drop it in the centre</span></div>
+        <p id="msg" class="hud msg" role="status">Drop a song into the centre, or type one.</p>
+      </div>
+    </main>
+
+    <aside id="panel" class="panel" aria-label="Matches">
+      <header class="ph">
+        <div id="seedLine" class="seedline"><span class="dim">No seed planted yet</span></div>
+        <div class="phrow">
+          <span id="summary" class="summary"></span>
+          <button type="button" id="newSeedBtn" class="chip" hidden>New seed</button>
+        </div>
+      </header>
+      <ol id="list" class="list"><li class="empty">Your matches will grow here, best first, each with how close it is.</li></ol>
+      <section id="player" class="player" hidden></section>
+      <footer class="pf">
+        <div class="pfrow">
+          <label class="mini grow">Length <input id="count" type="range" min="10" max="100" step="5" value="25" /> <output id="countOut">25</output></label>
+          <label class="mini" title="Order songs warm-up → peak → cool-down"><input id="djFlow" type="checkbox" /> DJ flow</label>
+          <label class="mini" id="aiWrap"><input id="useAI" type="checkbox" /> AI picks</label>
+        </div>
+        <div class="pfrow">
+          <input id="plName" class="grow" placeholder="Playlist name" aria-label="Playlist name" />
+          <select id="privacy" aria-label="Privacy">
+            <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
+          </select>
+        </div>
+        <button type="button" id="createBtn" class="primary" disabled>Create YouTube playlist</button>
+      </footer>
+    </aside>
   </div>
+  <input id="file" type="file" accept="audio/*" hidden />
   <script type="module" src="main.js"></script>
 </body>
 </html>

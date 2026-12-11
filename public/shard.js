@@ -13,6 +13,7 @@ const MOUSE_R = 110;
 const LX = 395, LY = 120, LW = 1100, LH = 930; // liquid canvas area (1:1 pixels)
 
 export const EMOTIONS = ['angry', 'happy', 'sad', 'relaxed'];
+export const CENTER = { x: 945, y: 585 };
 const SHARDS = {
   happy: { color: [255, 200, 61], angle: -45, len: 360, wid: 170 },
   angry: { color: [255, 59, 92], angle: -135, len: 330, wid: 155 },
@@ -27,6 +28,9 @@ const xyToMood = (x, y) => ({
   valence: Math.min(1, Math.max(0, (x - CX) / (2 * REACH) + 0.5)),
   energy: Math.min(1, Math.max(0, (CY - y) / (2 * REACH) + 0.5)),
 });
+
+/** Each emotion's glass colour, as [r, g, b]. */
+export const COLORS = Object.fromEntries(Object.entries(SHARDS).map(([k, s]) => [k, s.color]));
 
 const mix = (c, t, k) => c.map((v, i) => Math.round(v + (t[i] - v) * k));
 const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -89,6 +93,8 @@ export function createShard(stage, on = {}) {
   const mouse = { x: -1e4, y: -1e4, vx: 0, vy: 0, inside: false };
   const seed = { show: false, x: CX, y: CY, tx: CX, ty: CY, dragging: false, info: null };
   let hovered = null, busy = false, active = true, liquidDrawn = false, dirty = true, t = 0, lastTransform = '';
+  let reduced = false, beat = null; // reduced-motion mode; { bpm, t0 } while a song plays
+  const ripples = [];               // liquid rings spreading out from a planted seed
   const tilt = { x: 0, y: 0 };
 
   const toStage = (e) => {
@@ -148,18 +154,35 @@ export function createShard(stage, on = {}) {
   function frame() {
     t++;
     // Quick swipes melt the glass; slow movement doesn't, so labels can be hovered and clicked.
-    const speedK = Math.min(1.5, Math.max(0, Math.hypot(mouse.vx, mouse.vy) - 6) / 10);
+    const speedK = reduced ? 0 : Math.min(1.5, Math.max(0, Math.hypot(mouse.vx, mouse.vy) - 6) / 10);
 
     // Tilt toward the cursor
-    const tx = mouse.inside ? ((mouse.x - CX) / W) * 12 : 0, ty = mouse.inside ? -((mouse.y - CY) / H) * 10 : 0;
+    const tx = mouse.inside && !reduced ? ((mouse.x - CX) / W) * 12 : 0, ty = mouse.inside && !reduced ? -((mouse.y - CY) / H) * 10 : 0;
     tilt.x += (tx - tilt.x) * 0.08; tilt.y += (ty - tilt.y) * 0.08;
-    const tf = `perspective(1600px) rotateY(${tilt.x.toFixed(2)}deg) rotateX(${tilt.y.toFixed(2)}deg)`;
+    // Beat pulse: a quick swell on every beat that fades before the next one.
+    let scale = 1;
+    if (beat && !reduced) scale = 1 + 0.018 * Math.exp(-(((performance.now() - beat.t0) / (60000 / beat.bpm)) % 1) * 6);
+    const tf = `perspective(1600px) rotateY(${tilt.x.toFixed(2)}deg) rotateX(${tilt.y.toFixed(2)}deg)${scale !== 1 ? ` scale(${scale.toFixed(4)})` : ''}`;
     if (tf !== lastTransform) { object.style.transform = tf; lastTransform = tf; }
 
     // While AI is working, the glass shimmers
-    if (busy) for (const s of Object.values(SHARDS)) for (let i = 0; i < 6; i++) {
+    if (busy && !reduced) for (const s of Object.values(SHARDS)) for (let i = 0; i < 6; i++) {
       const p = s.parts[(Math.random() * s.parts.length) | 0];
       p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6;
+    }
+
+    // Liquid ripple: each ring travels outward and pushes the glass it passes through.
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 15;
+      if (rp.r > 0) {
+        for (const s of Object.values(SHARDS)) for (const p of [...s.parts, ...s.labels]) {
+          const dx = p.hx - rp.x, dy = p.hy - rp.y, d = Math.hypot(dx, dy) || 1, gap = Math.abs(d - rp.r);
+          if (gap < 34) { const f = rp.strength * (1 - gap / 34) * Math.max(0, 1 - rp.r / 760); p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+        }
+        active = true;
+      }
+      if (rp.r > 760) ripples.splice(i, 1);
     }
 
     let dimChanging = false;
@@ -213,7 +236,7 @@ export function createShard(stage, on = {}) {
       if (!drawTop) continue;
       tc.font = l.font;
       const hot = hovered?.label === l;
-      tc.globalAlpha = hot ? 1 : 1 - s.dim * 0.45; // labels on dimmed shards step back
+      tc.globalAlpha = hot || l.data ? 1 : 1 - s.dim * 0.45; // idle words on dimmed shards step back; real matches never do
       if (l.style === 'box' || hot) {
         tc.fillStyle = hot ? '#fff' : 'rgba(255,255,255,0.92)';
         tc.fillRect(l.x - bw / 2, l.y - bh / 2, bw, bh);
@@ -292,8 +315,21 @@ export function createShard(stage, on = {}) {
     },
     setSeedInfo(info) { seed.info = info; },
     setBusy(b) { busy = b; active = true; },
+    /** Dim every shard except this emotion (null = back to the seed's emotion, or none). */
+    focus(emotion) { highlight(emotion); },
+    /** Liquid ripple: a few rings spreading out through the glass from (x, y). */
+    ripple(x = CX, y = CY, strength = 2.2, rings = 3) {
+      if (reduced) return;
+      for (let i = 0; i < rings; i++) ripples.push({ x, y, r: -i * 70, strength: strength * (1 - i * 0.22) });
+      active = true;
+    },
+    /** Pulse with the music: bpm number to start, null to stop. */
+    pulse(bpm) { beat = bpm ? { bpm, t0: performance.now() } : null; },
+    /** Reduced motion: no melting, tilting, rippling or pulsing. */
+    setReducedMotion(on) { reduced = !!on; },
     /** Big splash at a point, e.g. where a file was dropped. */
     splash(x = CX, y = CY, strength = 14) {
+      if (reduced) return;
       for (const s of Object.values(SHARDS)) for (const p of [...s.parts, ...s.labels]) {
         const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1;
         const f = Math.max(0, 1 - d / 420) * strength;
